@@ -125,7 +125,7 @@ class ResourcesController extends Controller
     public function add()
     {
         $data['categories'] = ResourceCategory::all();
-        $data['courses'] = Course::where('status', 1)->get();
+        $data['courses'] = Course::orderBy('title')->get();
         $data['title'] = 'Add Resource';
         return view('admin.resource.add', $data);
     }
@@ -366,7 +366,7 @@ public function edit($id)
    
     $data['title'] = 'Edit Resource';
     $data['categories'] = ResourceCategory::all();
-    $data['courses'] = Course::where('status', 1)->get();
+    $data['courses'] = Course::orderBy('title')->get();
     $data['resource'] = Resource::where('id',$id)->first();
     $data['existingPath'] = $data['resource']->file_name;
 
