@@ -6,8 +6,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Instructor Dashboard</title>
-    <link rel="stylesheet" href="{{ asset('frontend/assets/css/dashboard.css') }}">
-    <link href="{{ asset('frontend/assets/css/style.css') }}" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('frontend/assets/css/dashboard.css') }}?v={{ filemtime(public_path('frontend/assets/css/dashboard.css')) }}">
+    <link href="{{ asset('frontend/assets/css/style.css') }}?v={{ filemtime(public_path('frontend/assets/css/style.css')) }}" rel="stylesheet">
     <style>
         iframe body{
             background: transparent !important;
@@ -25,7 +25,7 @@
                 </button>
             </div>
             <div class="stu-info">
-                <img class="stu-img" src={{asset(auth::user()->image_path)}} alt="user">
+                <img class="stu-img" src="{{ getImageFile(auth::user()->image_path) }}" alt="user">
                 <span class="stu-name">{{ auth::user()->name }}</span>
                 <span class="stu-email">{{ auth::user()->email }}</span>
             </div>

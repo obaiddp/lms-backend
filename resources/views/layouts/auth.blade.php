@@ -151,7 +151,7 @@
         <!--Venobox-->
         <script src="{{asset('frontend/assets/js/venobox.min.js')}}"></script>
         <!-- Menu js -->
-        <script src="{{asset('frontend/assets/js/menu.js')}}"></script> @stack('script') <script>
+        <script src="{{asset('frontend/assets/js/menu.js')}}?v={{ filemtime(public_path('frontend/assets/js/menu.js')) }}"></script> @stack('script') <script>
             var deleteTitle = '{{ __("Sure! You want to delete?") }}';
             var deleteText = '{{ __("You wont be able to revert this!") }}';
             var deleteConfirmButton = '{{ __("Yes, Delete It!") }}';

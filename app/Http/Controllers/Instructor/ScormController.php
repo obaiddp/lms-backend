@@ -81,6 +81,11 @@ class ScormController extends Controller
                         $this->deleteScormData($scormOld);
                     }
 
+                    $request->validate([
+                        'scorm_file' => 'required|file|mimes:zip',
+                        'duration' => 'required|date_format:H:i:s',
+                    ]);
+
                     $scorm = $this->scormManager->uploadScormArchive($request->file('scorm_file'), NULL);
                 }
                 else{

@@ -40,6 +40,7 @@
 
     <!-- Bootstrap core CSS -->
     <link href="{{asset('frontend/assets/vendor/bootstrap/css/bootstrap.min.css')}}" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('common/css/select2.css') }}">
 
     <link href="{{asset('frontend/assets/css/jquery-ui.min.css')}}" rel="stylesheet">
 
@@ -72,11 +73,12 @@
     <link rel="stylesheet" href="{{asset('admin/sweetalert2/sweetalert2.css')}}">
 
     <!-- Custom styles for this template -->
-    <link href="{{asset('frontend/assets/css/style.css')}}" rel="stylesheet">
+    <link href="{{asset('frontend/assets/css/style.css')}}?v={{ filemtime(public_path('frontend/assets/css/style.css')) }}" rel="stylesheet">
     <link href="{{asset('frontend/assets/css/extra.css')}}" rel="stylesheet">
 
     <!-- Responsive Css-->
     <link rel="stylesheet" href="{{asset('frontend/assets/css/responsive.css')}}">
+    <link rel="stylesheet" href="{{ asset('frontend/assets/css/navbar-styles.css') }}?v={{ filemtime(public_path('frontend/assets/css/navbar-styles.css')) }}">
 
     <!-- FAVICONS -->
     <link rel="icon" href="{{ getImageFile(get_option('app_fav_icon')) }}" type="image/png" sizes="16x16">
@@ -259,12 +261,22 @@
 <script src="{{asset('frontend/assets/js/venobox.min.js')}}"></script>
 
 <!-- Menu js -->
-<script src="{{asset('frontend/assets/js/menu.js')}}"></script>
+<script src="{{asset('frontend/assets/js/menu.js')}}?v={{ filemtime(public_path('frontend/assets/js/menu.js')) }}"></script>
 
 <!-- Custom scripts for this template -->
 <script src="{{asset('frontend/assets/js/frontend-custom.js')}}"></script>
 
 <script src="{{asset('admin/sweetalert2/sweetalert2.all.js')}}"></script>
+<script src="{{asset('common/js/select2.min.js')}}"></script>
+<script>
+    if (window.jQuery && jQuery.fn.select2) {
+        jQuery('.select2').each(function () {
+            if (!jQuery(this).data('select2')) {
+                jQuery(this).select2({width: '100%'});
+            }
+        });
+    }
+</script>
 <input type="hidden" id="base_url" value="{{url('/')}}">
 <!-- Start:: Navbar Search  -->
 <input type="hidden" class="search_route" value="{{ route('search-course.list') }}">
@@ -489,10 +501,9 @@ function ajaxCallfirst()
 ajaxCallfirst(); // To output when the page loads
 setInterval(ajaxCallfirst, (50 * 1000)); // x * 1000 to get it in seconds
 </script>
-@stack('script')
-
 @toastr_js
 @toastr_render
+@stack('script')
 
 @if (@$errors->any())
     <script>

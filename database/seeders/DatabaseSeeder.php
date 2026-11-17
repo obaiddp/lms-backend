@@ -16,10 +16,23 @@ class DatabaseSeeder extends Seeder
         $this->call(LocalSettingSeeder::class);
         $this->call(RolePermissionSeeder::class);
         $this->call(UserSeeder::class);
-        $this->call(CategorySeeder::class);
+
+        $this->call(ResourceCategorySeeder::class);
+
         $this->call(CourseLanguageSeeder::class);
+        $this->call(CategorySeeder::class);
+        $this->call(SubCategorySeeder::class);
+        //$this->call(LanguageSeeder::class);
+
         $this->call(DifficultyLevelSeeder::class);
-        $this->call(CourseSeeder::class);
+
+        
+
+        //         $this->call(CountrySeeder::class);
+        // $this->call(CourseSeeder::class);
+
+        //         $this->call(TagSeeder::class);
+        //         $this->call(CourseTagSeeder::class);
 
         // Other seeders commented out for now
 //         $this->call(AppSetting::class);
@@ -33,10 +46,7 @@ class DatabaseSeeder extends Seeder
 //         $this->call(HomeSeeder::class);
 //         $this->call(BlogCategorySeeder::class);
 //         $this->call(BlogSeeder::class);
-//         $this->call(SubCategorySeeder::class);
 //         $this->call(RankingLevelSeeder::class);
-//         $this->call(TagSeeder::class);
-//         $this->call(CourseTagSeeder::class);
 //         $this->call(LearnKeyPointSeeder::class);
 // //        $this->call(OrderSeeder::class);
 // //        $this->call(OrderItemSeeder::class);
@@ -52,12 +62,12 @@ class DatabaseSeeder extends Seeder
 //         $this->call(InstructorSupportSeeder::class);
 //         $this->call(OurHistorySeeder::class);
 //         $this->call(CurrencySeeder::class);
-//         $this->call(CountrySeeder::class);
 //         $this->call(StateSeeder::class);
 //         $this->call(CitySeeder::class);
 //         $this->call(BankSeeder::class);
 //         $this->call(SkillSeeder::class);
 //         $this->call(BadgeSeeder::class);
 //         $this->call(PackagePlanSeeder::class);
+
     }
 }

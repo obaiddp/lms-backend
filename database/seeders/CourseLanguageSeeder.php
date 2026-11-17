@@ -10,7 +10,6 @@ class CourseLanguageSeeder extends Seeder
 {
     public function run(): void
     {
-        // LOCAL DEVELOPMENT ONLY - dummy data
         foreach (['English', 'Urdu', 'Arabic'] as $name) {
             Course_language::updateOrCreate(
                 ['name' => $name],

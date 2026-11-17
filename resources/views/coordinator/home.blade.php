@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Instructor Dashboard</title>
-    <link rel="stylesheet" href="{{ asset('frontend/assets/css/dashboard.css') }}">
+    <link rel="stylesheet" href="{{ asset('frontend/assets/css/dashboard.css') }}?v={{ filemtime(public_path('frontend/assets/css/dashboard.css')) }}">
 </head> 
 
 {{-- <div class="stu-banner">
@@ -220,7 +220,7 @@
 
             <div class="stu-grid-blogs-card-item">
                 <div class="stu-grid-blogs-card-item-img">
-                    <img src="http://127.0.0.1:8000/uploads/course/1729259354-6LsoRB2BGr.png" alt="student">
+                    <img src="{{ asset('uploads/default/blog.png') }}" alt="student">
                 </div>
                 <div class="stu-grid-blogs-card-item-data">
                     <div class="stu-grid-blogs-card-item-date">
@@ -239,7 +239,7 @@
 
             <div class="stu-grid-blogs-card-item">
                 <div class="stu-grid-blogs-card-item-img">
-                    <img src="http://127.0.0.1:8000/uploads/course/1729259354-6LsoRB2BGr.png" alt="student">
+                    <img src="{{ asset('uploads/default/blog.png') }}" alt="student">
                 </div>
                 <div class="stu-grid-blogs-card-item-data">
                     <div class="stu-grid-blogs-card-item-date">
@@ -258,7 +258,7 @@
 
             <div class="stu-grid-blogs-card-item">
                 <div class="stu-grid-blogs-card-item-img">
-                    <img src="http://127.0.0.1:8000/uploads/course/1729259354-6LsoRB2BGr.png" alt="student">
+                    <img src="{{ asset('uploads/default/blog.png') }}" alt="student">
                 </div>
                 <div class="stu-grid-blogs-card-item-data">
                     <div class="stu-grid-blogs-card-item-date">
@@ -277,7 +277,7 @@
 
             <div class="stu-grid-blogs-card-item">
                 <div class="stu-grid-blogs-card-item-img">
-                    <img src="http://127.0.0.1:8000/uploads/course/1729259354-6LsoRB2BGr.png" alt="student">
+                    <img src="{{ asset('uploads/default/blog.png') }}" alt="student">
                 </div>
                 <div class="stu-grid-blogs-card-item-data">
                     <div class="stu-grid-blogs-card-item-date">
@@ -390,10 +390,10 @@
 
 </div>
 
-<script src="https://code.highcharts.com/highcharts.js"></script>
-<script src="https://code.highcharts.com/modules/exporting.js"></script>
-<script src="https://code.highcharts.com/modules/export-data.js"></script>
-<script src="https://code.highcharts.com/modules/accessibility.js"></script>
+<script src="{{ asset('common/js/highcharts/highcharts.js') }}"></script>
+<script src="{{ asset('common/js/highcharts/modules/exporting.js') }}"></script>
+<script src="{{ asset('common/js/highcharts/modules/export-data.js') }}"></script>
+<script src="{{ asset('common/js/highcharts/modules/accessibility.js') }}"></script>
 <script src="{{ asset('frontend/assets/vendor/jquery/jquery-3.6.0.min.js') }}"></script>
 <script>
       var base_url = $('#base_url').val();

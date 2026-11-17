@@ -13,14 +13,14 @@
     <link rel="apple-touch-icon" href="{{getImageFile(get_option('app_fav_icon'))}}">
 
     <link rel="stylesheet" href="{{asset('admin/sweetalert2/sweetalert2.css')}}">
-    <link rel="stylesheet" href="{{ asset('frontend/assets/css/navbar-styles.css') }}">
+    <link rel="stylesheet" href="{{ asset('frontend/assets/css/navbar-styles.css') }}?v={{ filemtime(public_path('frontend/assets/css/navbar-styles.css')) }}">
 
     <!-- All CSS files included here -->
     <link rel="stylesheet" href="{{asset('admin/css/all.min.css')}}">
     <link rel="stylesheet" href="{{ asset('frontend/assets/vendor/bootstrap/css/bootstrap.min.css') }}">
     @stack('style')
     <link rel="stylesheet" href="{{asset('admin/css/metisMenu.min.css')}}">
-    <link rel="stylesheet" href="{{asset('admin/styles/main.css')}}">
+    <link rel="stylesheet" href="{{asset('admin/styles/main.css')}}?v={{ filemtime(public_path('admin/styles/main.css')) }}">
     <link rel="stylesheet" href="{{asset('admin/css/admin-extra.css')}}">
     <link rel="stylesheet" href="{{asset('admin/css/time_slot.css')}}">
     <link href="{{asset('common/css/select2.css')}}" rel="stylesheet">
@@ -168,18 +168,18 @@
 <script src="{{asset('common/js/apexcharts.min.js')}}"></script>
 <script src="{{asset('admin/sweetalert2/sweetalert2.all.js')}}"></script>
 <script src="{{ asset('common/js/iconify.min.js') }}"></script>
-@stack('script')
-<script src="{{asset('admin/js/admin-custom.js')}}"></script>
 <script src="{{asset('admin/js/metisMenu.min.js')}}"></script>
 <script src="{{asset('admin/js/main.js')}}"></script>
 <script src="{{asset('common/js/select2.min.js')}}"></script>
-@if(isEnableOpenAI())
-<script src="{{asset('addon/AI/js/main.js')}}"></script>
-@endif
-{{-- <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script> --}}
+<script src="{{asset('admin/js/admin-custom.js')}}"></script>
 
 @toastr_js
 @toastr_render
+
+@if(isEnableOpenAI())
+<script src="{{asset('addon/AI/js/main.js')}}"></script>
+@endif
+@stack('script')
 
 <script>
     function confirmRemoveAuthorization(url) {

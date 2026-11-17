@@ -568,12 +568,14 @@ $navbarClass = $isHomePage ? 'home-navbar' : 'inner-page-navbar';
 
                         @if(auth::user())
                         <li class="nav-item dropdown menu-round-btn menu-notification-btn dropdown-top-space">
-                            <a class="nav-link menu-cart-btn me-0" href="#">
+                            <a class="nav-link menu-cart-btn me-0" href="#" data-bs-toggle="dropdown" aria-expanded="false">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-bell-icon lucide-bell"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg>
+                                @if(count($student_notifications) + count($instructor_notifications) > 0)
                                 <span
                                     class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
                                     {{count($student_notifications) + count($instructor_notifications)}}
                                 </span>
+                                @endif
                             </a>
                             <div class="dropdown-menu {{$selectedLanguage->rtl == 1 ? 'dropdown-menu-start' : 'dropdown-menu-end'}}" data-bs-popper="none">
                                 <ul class="nav nav-pills menu-notification-tab-list" id="pills-tab" role="tablist">
@@ -674,9 +676,11 @@ $navbarClass = $isHomePage ? 'home-navbar' : 'inner-page-navbar';
                         <li class="nav-item menu-round-btn menu-cart-btn">
                             <a class="nav-link menu-cart-btn me-0" aria-current="page" href="{{ route('student.cartList') }}">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shopping-bag-icon lucide-shopping-bag"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                                @if(@$cartQuantity > 0)
                                 <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger cartQuantity">
                                     {{ @$cartQuantity }}
                                 </span>
+                                @endif
                             </a>
                         </li>
                         @endif
@@ -697,7 +701,7 @@ $navbarClass = $isHomePage ? 'home-navbar' : 'inner-page-navbar';
                         @endif
 
                         <li class="nav-item dropdown menu-round-btn menu-user-btn dropdown-top-space">
-                            <a class="nav-link" href="#">
+                            <a class="nav-link" href="#" data-bs-toggle="dropdown" aria-expanded="false">
                                 <img src="{{asset(auth::user()->image_path)}}" alt="user" class="radius-50">
                             </a>
                             <div class="dropdown-menu-profile dropdown-menu {{$selectedLanguage->rtl == 1 ? 'dropdown-menu-start' : 'dropdown-menu-end'}}" data-bs-popper="none">
@@ -959,6 +963,7 @@ $navbarClass = $isHomePage ? 'home-navbar' : 'inner-page-navbar';
                 </div>
             </div>
         </div>
+        <div class="mobile-menu-backdrop" aria-hidden="true"></div>
     </nav>
     <x-login-modal />
 </section>
@@ -1024,7 +1029,7 @@ $navbarClass = $isHomePage ? 'home-navbar' : 'inner-page-navbar';
 
     function hideForm() {
         formSearch.style.display = 'none';  
-        searchHover.style.display = 'block'; 
+        searchHover.style.display = 'flex'; 
     }
 
     searchHover.addEventListener('click', showForm);

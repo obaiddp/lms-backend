@@ -6,7 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Student Dashboard</title>
-    <link rel="stylesheet" href="{{ asset('frontend/assets/css/dashboard.css') }}">
+    <link rel="stylesheet" href="{{ asset('frontend/assets/css/dashboard.css') }}?v={{ filemtime(public_path('frontend/assets/css/dashboard.css')) }}">
     <style>
         iframe body{
             background: transparent !important;
@@ -25,7 +25,7 @@
                 </button>
             </div>
             <div class="stu-info">
-                <img class="stu-img" src={{asset(auth::user()->image_path)}} alt="user">
+                <img class="stu-img" src="{{ getImageFile(auth::user()->image_path) }}" alt="user">
                 <span class="stu-name">{{ auth::user()->name }}</span>
                 <span class="stu-email">{{ auth::user()->email }}</span>
             </div>
@@ -133,7 +133,7 @@
                                                 <div class="d-flex align-items-center">
                                                     <div class="flex-shrink-0">
                                                         <div class="user-img-wrap position-relative radius-50">
-                                                            <img src="{{ asset($student_notification->sender->image_path) }}"
+                                                            <img src="{{ getImageFile($student_notification->sender->image_path) }}"
                                                                 alt="img" class="radius-50">
                                                         </div>
                                                     </div>

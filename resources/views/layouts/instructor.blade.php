@@ -89,6 +89,7 @@
         }
     </style>
     <link href="{{asset('frontend/assets/vendor/bootstrap/css/bootstrap.min.css')}}" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('common/css/select2.css') }}">
     <link href="{{asset('frontend/assets/css/jquery-ui.min.css')}}" rel="stylesheet">
     <link href="{{asset('frontend/assets/vendor/fontawesome-free/css/all.min.css')}}" rel="stylesheet" type="text/css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -108,10 +109,10 @@
     <link rel="stylesheet" href="{{asset('frontend/assets/css/owl.theme.default.min.css')}}">
     <link rel="stylesheet" href="{{asset('frontend/assets/css/venobox.min.css')}}">
     <link rel="stylesheet" href="{{asset('admin/sweetalert2/sweetalert2.css')}}">
-    <link href="{{asset('frontend/assets/css/style.css')}}" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('frontend/assets/css/navbar-styles.css') }}">
+    <link href="{{asset('frontend/assets/css/style.css')}}?v={{ filemtime(public_path('frontend/assets/css/style.css')) }}" rel="stylesheet">
     <link href="{{asset('frontend/assets/css/extra.css')}}" rel="stylesheet">
     <link rel="stylesheet" href="{{asset('frontend/assets/css/responsive.css')}}">
+    <link rel="stylesheet" href="{{ asset('frontend/assets/css/navbar-styles.css') }}?v={{ filemtime(public_path('frontend/assets/css/navbar-styles.css')) }}">
     <link rel="icon" href="{{ getImageFile(get_option('app_fav_icon')) }}" type="image/png" sizes="16x16">
     <link rel="shortcut icon" href="{{ getImageFile(get_option('app_fav_icon')) }}" type="image/x-icon">
     <link rel="apple-touch-icon-precomposed" type="image/x-icon" href="{{ getImageFile(get_option('app_fav_icon')) }}" sizes="72x72">
@@ -234,12 +235,22 @@
 <script src="{{asset('frontend/assets/js/feather.min.js')}}"></script>
 <script src="{{ asset('common/js/iconify.min.js') }}"></script>
 <script src="{{asset('frontend/assets/js/venobox.min.js')}}"></script>
-<script src="{{asset('frontend/assets/js/menu.js')}}"></script>
+<script src="{{asset('frontend/assets/js/menu.js')}}?v={{ filemtime(public_path('frontend/assets/js/menu.js')) }}"></script>
 <script src="{{asset('frontend/assets/js/frontend-custom.js')}}"></script>
 <script src="{{asset('admin/sweetalert2/sweetalert2.all.js')}}"></script>
+<script src="{{asset('common/js/select2.min.js')}}"></script>
 <input type="hidden" id="base_url" value="{{url('/')}}">
 <input type="hidden" class="search_route" value="{{ route('search-course.list') }}">
 <script src="{{ asset('frontend/assets/js/custom/search-course.js') }}"></script>
+<script>
+    if (window.jQuery && jQuery.fn.select2) {
+        jQuery('.select2').each(function () {
+            if (!jQuery(this).data('select2')) {
+                jQuery(this).select2({width: '100%'});
+            }
+        });
+    }
+</script>
 <script src="https://cdn.datatables.net/2.1.4/js/dataTables.min.js"></script>
 @if(isEnableOpenAI())
     <script src="{{asset('addon/AI/js/main.js')}}"></script>
@@ -459,9 +470,9 @@ $(document).on("click", ".start_meet_group", function(event){
         });
     }
 </script>
-@stack('script')
 @toastr_js
 @toastr_render
+@stack('script')
 @if (@$errors->any())
     <script>
         "use strict";

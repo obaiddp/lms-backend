@@ -491,7 +491,7 @@
                         <div class="d-flex justify-content-between align-items-center">
                             <div class="reviewer-info">
                                 <div class="reviewer-avatar">
-                                    <img src="http://127.0.0.1:8000/uploads/default/instructor-default.png" alt="Malaika Baig">
+                                    <img src="{{ asset('uploads/default/instructor-default.png') }}" alt="Malaika Baig">
                                 </div>
                                 <div class="reviewer-name-role">
                                     <p class="reviewer-name">John Doe - Student</p>

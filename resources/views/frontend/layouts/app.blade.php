@@ -38,7 +38,6 @@
     @endif  
 
     <title>{{ get_option('app_name') }} - {{ __(@$pageTitle) }}</title>
-    <script src="{{ asset('js/bundle.js') }}" defer></script>
     <!--=======================================
       All Css Style link
     ===========================================-->
@@ -46,6 +45,9 @@
     <!-- Bootstrap core CSS -->
    
     <link href="{{ asset('frontend/assets/vendor/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
+
+    <!-- Select2 (loaded locally; must stay after Bootstrap) -->
+    <link rel="stylesheet" href="{{ asset('common/css/select2.css') }}">
 
     <!-- Font Awesome for this template -->
     <link href="{{ asset('frontend/assets/vendor/fontawesome-free/css/all.min.css') }}" rel="stylesheet" type="text/css">
@@ -107,7 +109,7 @@
         }
     </script>
 
-    <link rel="stylesheet" href="{{ asset('frontend/assets/css/navbar-styles.css') }}">
+    <link rel="stylesheet" href="{{ asset('frontend/assets/css/navbar-styles.css') }}?v={{ filemtime(public_path('frontend/assets/css/navbar-styles.css')) }}">
 
 <style>
 
@@ -356,38 +358,38 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 ===========================================-->
 <!-- Bootstrap core JavaScript -->
 <script src="{{ asset('frontend/assets/vendor/jquery/jquery-3.6.0.min.js') }}"></script>
-<script async src="{{ asset('frontend/assets/vendor/jquery/popper.min.js') }}"></script>
-<script async src="{{ asset('frontend/assets/vendor/bootstrap/js/bootstrap.min.js') }}"></script>
+<script src="{{ asset('frontend/assets/vendor/jquery/popper.min.js') }}"></script>
+<script src="{{ asset('frontend/assets/vendor/bootstrap/js/bootstrap.min.js') }}"></script>
 
 <!-- ==== Plugin JavaScript ==== -->
-<script async src="{{ asset('frontend/assets/vendor/jquery-easing/jquery.easing.min.js') }}"></script>
+<script src="{{ asset('frontend/assets/vendor/jquery-easing/jquery.easing.min.js') }}"></script>
 
 
 <!--WayPoints JS Script-->
-<script async src="{{ asset('frontend/assets/js/waypoints.min.js') }}"></script>
+<script src="{{ asset('frontend/assets/js/waypoints.min.js') }}"></script>
 
 <!--Counter Up JS Script-->
-<script async src="{{ asset('frontend/assets/js/jquery.counterup.min.js') }}"></script>
+<script src="{{ asset('frontend/assets/js/jquery.counterup.min.js') }}"></script>
 
 
 <!--Feather Icon-->
-<script async src="{{ asset('frontend/assets/js/feather.min.js') }}"></script>
+<script src="{{ asset('frontend/assets/js/feather.min.js') }}"></script>
 
 <!--Iconify Icon-->
-<script async src="{{ asset('common/js/iconify.min.js') }}"></script>
+<script src="{{ asset('common/js/iconify.min.js') }}"></script>
 
 <!-- Menu js -->
-<script async src="{{ asset('frontend/assets/js/menu.js') }}"></script>
+<script src="{{ asset('frontend/assets/js/menu.js') }}?v={{ filemtime(public_path('frontend/assets/js/menu.js')) }}"></script>
 
 <!-- Custom scripts for this template -->
-<script async src="{{ asset('frontend/assets/js/frontend-custom.js') }}"></script>
+<script src="{{ asset('frontend/assets/js/frontend-custom.js') }}"></script>
 
 
-<script async src="{{asset('admin/sweetalert2/sweetalert2.all.js')}}"></script>
+<script src="{{asset('admin/sweetalert2/sweetalert2.all.js')}}"></script>
 <input type="hidden" id="base_url" value="{{url('/')}}">
 <!-- Start:: Navbar Search  -->
 <input type="hidden" class="search_route" value="{{ route('search-course.list') }}">
-<script async src="{{ asset('frontend/assets/js/custom/search-course.js') }}"></script>
+<script src="{{ asset('frontend/assets/js/custom/search-course.js') }}"></script>
 <!-- End:: Navbar Search  -->
 <script>
     
@@ -423,15 +425,25 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         };
     }
 </script>
-    <script src="https://unpkg.com/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
-@if(isEnableOpenAI())
-<script async src="{{asset('addon/AI/js/main.js')}}"></script>
-@endif
-
-@stack('script')
+<script src="{{ asset('common/js/select2.min.js') }}"></script>
+<script>
+    if (window.jQuery && jQuery.fn.select2) {
+        jQuery('.select2').each(function () {
+            if (!jQuery(this).data('select2')) {
+                jQuery(this).select2({width: '100%'});
+            }
+        });
+    }
+</script>
 
 @toastr_js
 @toastr_render
+
+@if(isEnableOpenAI())
+<script src="{{asset('addon/AI/js/main.js')}}"></script>
+@endif
+
+@stack('script')
 
 @if (@$errors->any())
     <script async>
@@ -476,7 +488,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </script>
 @endif
 
-<script async src="{{ asset('frontend/assets/js/navbar-scroll.js') }}"></script>
+<script src="{{ asset('frontend/assets/js/navbar-scroll.js') }}?v={{ filemtime(public_path('frontend/assets/js/navbar-scroll.js')) }}"></script>
 </body>
 
 </html>

@@ -41,7 +41,7 @@
             </button>
         </div>
         <div class="stu-info">
-            <img class="stu-img" src={{asset(auth::user()->image_path)}} alt="user">
+            <img class="stu-img" src="{{ getImageFile(auth::user()->image_path) }}" alt="user">
             <span class="stu-name">{{ auth::user()->name }}</span>
             <span class="stu-email">{{ auth::user()->email }}</span>
         </div>
