@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+
+<head>
+	<meta charset="utf-8">
+	<title>160930-artificial-intelligence-template-16x9</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<style>
+		:root {
+			--primary-color: #666666;
+			--font-color: #FFFFFF;
+			--font-family: 'Roboto', sans-serif;
+		}
+	</style>
+	<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="assets/css/style.css">
+	<link rel="stylesheet" href="assets/css/quiz.css">
+	<!-- Load PDF.js from CDN (legacy UMD build that exposes window.pdfjsLib) -->
+	<script src="assets/js/pdf.min.js"></script>
+	<script src="assets/js/scorm.js"></script>
+	<script>
+		const REQUIRED_PAGES = 1; // pages needed to complete
+		// `var` (not `const`/`let`) is required here: quiz.js's
+		// getQuizCompletionConfig() reads this as `window.HAS_COMPLETION_MARKER`
+		// to decide whether Marker mode is active. A top-level `const`/`let`
+		// in a classic <script> tag does NOT create a `window` property in
+		// browsers, so quiz.js was always seeing it as undefined and Marker
+		// mode's "completed only, never passed/failed" guarantee was being
+		// silently broken by the quiz submission overwriting the status.
+		var HAS_COMPLETION_MARKER = true; // was an explicit page-completion marker configured?
+		const FIT_MODE = 'height';
+		let VIEW_MODE = 'page';
+		const FULLSCREEN_ENABLED = 1;
+		const NAVIGATION_SETTINGS = {"position": "both", "language": "en", "header": {"prev": 1, "pageinfo": 1, "next": 1, "fullscreen": 1, "show_course_title": 1}, "footer": {"prev": 1, "pageinfo": 1, "next": 1, "fullscreen": 1, "progressBar": 1}};
+		const BTN_FULLSCREEN = 'Fullscreen';
+    	const BTN_EXIT_FULLSCREEN = 'Exit Fullscreen';
+	</script>
+	<!-- Quiz config (QUIZ_DATA, salt, pass %, messages, etc.) is generated
+	     into this file instead of being inlined here — see
+	     utils/quiz_obfuscation.build_quiz_data_script(). QUIZ_DATA is null
+	     when no quiz was baked into this package. -->
+	<script src="assets/js/quiz-data.js"></script>
+	<script src="assets/js/pdfjs-init.js"></script>
+	<script src="assets/js/quiz.js"></script>
+</head>
+
+<body>
+
+	<!-- ================= HEADER ================= -->
+	<header id="app-header">
+
+		<!-- LEFT : Course Title -->
+		<div class="header-left" >
+			<div class="course-title" id="course-title">160930-artificial-intelligence-template-16x9</div>
+		</div>
+
+		<!-- RIGHT : All Controls -->
+		<div class="header-right">
+
+			<button id="btn-fullpage-top" class="nav-btn secondary" type="button">
+				Fullscreen
+			</button>
+
+			<button id="btn-prev-top" class="nav-btn secondary" type="button">
+				Previous
+			</button>
+
+			<div id="page-info">
+				<span id="page-num">1</span>
+				<span class="divider">/</span>
+				<span id="page-count">?</span>
+			</div>
+
+			<button id="btn-next-top" class="nav-btn secondary" type="button">
+				Next
+			</button>
+		</div>
+
+	</header>
+	<main id="app-main">
+		<div id="pdf-container">
+			<canvas id="pdf-canvas" data-file="document.pdf">
+		</div>
+	</main>
+	<!-- ================= FOOTER ================= -->
+	<footer id="app-footer">
+
+		<div class="footer-left">
+
+			<button id="btn-prev-bottom" class="nav-btn secondary" type="button">
+				Previous
+			</button>
+
+		</div>
+
+		<div class="footer-center">
+
+			<div id="page-info-footer">
+				<span class="divider">Page</span>
+				<span id="page-num-footer">1</span>
+				<span class="divider">of</span>
+				<span id="page-count-footer">?</span>
+			</div>
+
+		</div>
+
+		<div class="footer-right">
+			<div class="progress-wrapper" id="progress-wrapper">
+				<div class="progress-container">
+					<div id="progress-bar"></div>
+				</div>
+				<span id="progress-text">0%</span>
+			</div>
+			<button id="btn-next-bottom" class="nav-btn secondary" type="button">
+				Next
+			</button>
+		</div>
+
+	</footer>
+
+	<!-- Populated by assets/js/quiz.js when QUIZ_DATA is present -->
+	<div id="quiz-overlay" style="display:none;"></div>
+</body>
+
+</html>

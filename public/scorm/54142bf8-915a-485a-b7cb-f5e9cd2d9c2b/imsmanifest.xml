@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest identifier="SCORM_PDF_160930-artificial-intelligence-template-16x9_4bfe6705"
+          version="1.0"
+          xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2"
+          xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="
+            http://www.imsproject.org/xsd/imscp_rootv1p1p2 imscp_rootv1p1p2.xsd
+            http://www.adlnet.org/xsd/adlcp_rootv1p2 adlcp_rootv1p2.xsd">
+
+  <!-- ================= METADATA ================= -->
+  <metadata>
+    <schema>ADL SCORM</schema>
+    <schemaversion>1.2</schemaversion>
+  </metadata>
+
+  <!-- ================= ORGANIZATION ================= -->
+  <organizations default="ORG1">
+    <organization identifier="ORG1">
+      <title>XtoScorm - 160930-artificial-intelligence-template-16x9</title>
+      <item identifier="ITEM1"
+            identifierref="RES1"
+            isvisible="true">
+
+        <title>160930-artificial-intelligence-template-16x9</title>
+      </item>
+    </organization>
+  </organizations>
+
+  <!-- ================= RESOURCES ================= -->
+  <resources>
+
+    <resource identifier="RES1"
+              type="webcontent"
+              adlcp:scormtype="sco"
+              href="index.html">
+
+      <!-- Entry point -->
+      <file href="index.html"/>
+      <file href="assets/js/scorm.js"/>
+      <file href="assets/js/pdfjs-init.js"/>
+      <file href="assets/css/style.css"/>
+      <file href="document.pdf"/>
+    </resource>
+
+  </resources>
+
+</manifest>

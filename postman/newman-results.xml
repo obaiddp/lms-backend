@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="LMS Backend - RBAC, Courses and Payments" tests="16" time="1.909">
+  <testsuite name="Authentication / Login - Admin" id="3e5afe84-c161-4cec-b745-074eb636711a" timestamp="2026-11-11T09:16:37.721Z" tests="1" failures="1" errors="1" time="0.561">
+    <system-err><![CDATA[Iteration: 0
+
+---
+testScriptError: Error: Sanctum token: expected undefined to be a string
+    at Object.eval (eval at exec (evalmachine.<anonymous>:66:1819788), <anonymous>:6:46)
+    at u.exec (evalmachine.<anonymous>:66:1819823)
+    at t.exports (evalmachine.<anonymous>:66:5848)
+    at Object.<anonymous> (evalmachine.<anonymous>:66:8247)
+    at evalmachine.<anonymous>:15:26
+    at Array.forEach (<anonymous>)
+    at Object.emit (evalmachine.<anonymous>:14:59)
+    at evalmachine.<anonymous>:59:24
+    at evalmachine.<anonymous>:5:21
+    at evalmachine.<anonymous>:6:18
+---
+]]></system-err>
+    <testcase name="admin login succeeds" time="0.561" classname="AuthenticationLoginAdmin">
+      <failure type="AssertionFailure" message="expected response to have status code 200 but got 422">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: lms-backend-regression.]]>
+        <![CDATA[Collection name: LMS Backend - RBAC, Courses and Payments.]]>
+        <![CDATA[Request name: Authentication / Login - Admin.]]>
+        <![CDATA[Test description: admin login succeeds.]]>
+        <![CDATA[Error message: expected response to have status code 200 but got 422.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 200 but got 422
+   at Object.eval sandbox-script.js:1:1).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="Authentication / Login - Organization" id="382afaf0-0109-4277-a10d-523587f44441" timestamp="2026-11-11T09:16:37.721Z" tests="1" failures="1" errors="1" time="0.033">
+    <system-err><![CDATA[Iteration: 0
+
+---
+testScriptError: Error: Sanctum token: expected undefined to be a string
+    at Object.eval (eval at exec (evalmachine.<anonymous>:66:1819788), <anonymous>:6:46)
+    at u.exec (evalmachine.<anonymous>:66:1819823)
+    at t.exports (evalmachine.<anonymous>:66:5848)
+    at Object.<anonymous> (evalmachine.<anonymous>:66:8247)
+    at evalmachine.<anonymous>:15:26
+    at Array.forEach (<anonymous>)
+    at Object.emit (evalmachine.<anonymous>:14:59)
+    at evalmachine.<anonymous>:59:24
+    at evalmachine.<anonymous>:5:21
+    at evalmachine.<anonymous>:6:18
+---
+]]></system-err>
+    <testcase name="organization login succeeds" time="0.033" classname="AuthenticationLoginOrganization">
+      <failure type="AssertionFailure" message="expected response to have status code 200 but got 422">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: lms-backend-regression.]]>
+        <![CDATA[Collection name: LMS Backend - RBAC, Courses and Payments.]]>
+        <![CDATA[Request name: Authentication / Login - Organization.]]>
+        <![CDATA[Test description: organization login succeeds.]]>
+        <![CDATA[Error message: expected response to have status code 200 but got 422.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 200 but got 422
+   at Object.eval sandbox-script.js:1:2).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="Authentication / Login - Instructor" id="e57624d3-5e2f-478a-a8f9-ef5c30ebc099" timestamp="2026-11-11T09:16:37.721Z" tests="1" failures="1" errors="1" time="0.030">
+    <system-err><![CDATA[Iteration: 0
+
+---
+testScriptError: Error: Sanctum token: expected undefined to be a string
+    at Object.eval (eval at exec (evalmachine.<anonymous>:66:1819788), <anonymous>:6:46)
+    at u.exec (evalmachine.<anonymous>:66:1819823)
+    at t.exports (evalmachine.<anonymous>:66:5848)
+    at Object.<anonymous> (evalmachine.<anonymous>:66:8247)
+    at evalmachine.<anonymous>:15:26
+    at Array.forEach (<anonymous>)
+    at Object.emit (evalmachine.<anonymous>:14:59)
+    at evalmachine.<anonymous>:59:24
+    at evalmachine.<anonymous>:5:21
+    at evalmachine.<anonymous>:6:18
+---
+]]></system-err>
+    <testcase name="instructor login succeeds" time="0.030" classname="AuthenticationLoginInstructor">
+      <failure type="AssertionFailure" message="expected response to have status code 200 but got 422">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: lms-backend-regression.]]>
+        <![CDATA[Collection name: LMS Backend - RBAC, Courses and Payments.]]>
+        <![CDATA[Request name: Authentication / Login - Instructor.]]>
+        <![CDATA[Test description: instructor login succeeds.]]>
+        <![CDATA[Error message: expected response to have status code 200 but got 422.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 200 but got 422
+   at Object.eval sandbox-script.js:1:3).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="Authentication / Login - Student" id="2e71148a-beb0-4642-8751-7c0ef8a663d3" timestamp="2026-11-11T09:16:37.721Z" tests="1" failures="1" errors="1" time="0.031">
+    <system-err><![CDATA[Iteration: 0
+
+---
+testScriptError: Error: Sanctum token: expected undefined to be a string
+    at Object.eval (eval at exec (evalmachine.<anonymous>:66:1819788), <anonymous>:6:46)
+    at u.exec (evalmachine.<anonymous>:66:1819823)
+    at t.exports (evalmachine.<anonymous>:66:5848)
+    at Object.<anonymous> (evalmachine.<anonymous>:66:8247)
+    at evalmachine.<anonymous>:15:26
+    at Array.forEach (<anonymous>)
+    at Object.emit (evalmachine.<anonymous>:14:59)
+    at evalmachine.<anonymous>:59:24
+    at evalmachine.<anonymous>:5:21
+    at evalmachine.<anonymous>:6:18
+---
+]]></system-err>
+    <testcase name="student login succeeds" time="0.031" classname="AuthenticationLoginStudent">
+      <failure type="AssertionFailure" message="expected response to have status code 200 but got 422">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: lms-backend-regression.]]>
+        <![CDATA[Collection name: LMS Backend - RBAC, Courses and Payments.]]>
+        <![CDATA[Request name: Authentication / Login - Student.]]>
+        <![CDATA[Test description: student login succeeds.]]>
+        <![CDATA[Error message: expected response to have status code 200 but got 422.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 200 but got 422
+   at Object.eval sandbox-script.js:1:4).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="Authentication / Unauthenticated access is rejected" id="788b9ec0-4a09-4a0a-a001-fb4d2b7a7276" timestamp="2026-11-11T09:16:37.721Z" tests="1" failures="0" errors="0" time="0.032">
+    <testcase name="unauthenticated request is rejected" time="0.032" classname="AuthenticationUnauthenticatedAccessIsRejected"/>
+  </testsuite>
+  <testsuite name="RBAC / Student can access student dashboard data" id="51f33d50-a28d-41bb-9a3a-9bb43818d9f8" timestamp="2026-11-11T09:16:37.721Z" tests="1" failures="1" errors="0" time="0.082">
+    <testcase name="student endpoint is available to student" time="0.082" classname="RbacStudentCanAccessStudentDashboardData">
+      <failure type="AssertionFailure" message="expected 401 to be one of [ 200, 204 ]">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: lms-backend-regression.]]>
+        <![CDATA[Collection name: LMS Backend - RBAC, Courses and Payments.]]>
+        <![CDATA[Request name: RBAC / Student can access student dashboard data.]]>
+        <![CDATA[Test description: student endpoint is available to student.]]>
+        <![CDATA[Error message: expected 401 to be one of [ 200, 204 ].]]>
+        <![CDATA[Stacktrace: AssertionError: expected 401 to be one of [ 200, 204 ]
+   at Object.eval sandbox-script.js:1:6).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="RBAC / Student cannot access instructor dashboard" id="8903039a-7937-4000-8567-0a7d51ef5fa6" timestamp="2026-11-11T09:16:37.721Z" tests="1" failures="0" errors="0" time="0.049">
+    <testcase name="student is denied instructor endpoint" time="0.049" classname="RbacStudentCannotAccessInstructorDashboard"/>
+  </testsuite>
+  <testsuite name="RBAC / Instructor can access instructor dashboard" id="1cc6599a-bff1-46b6-95d3-c937f776c8e8" timestamp="2026-11-11T09:16:37.721Z" tests="1" failures="1" errors="0" time="0.037">
+    <testcase name="instructor endpoint is available to instructor" time="0.037" classname="RbacInstructorCanAccessInstructorDashboard">
+      <failure type="AssertionFailure" message="expected 401 to be one of [ 200, 204 ]">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: lms-backend-regression.]]>
+        <![CDATA[Collection name: LMS Backend - RBAC, Courses and Payments.]]>
+        <![CDATA[Request name: RBAC / Instructor can access instructor dashboard.]]>
+        <![CDATA[Test description: instructor endpoint is available to instructor.]]>
+        <![CDATA[Error message: expected 401 to be one of [ 200, 204 ].]]>
+        <![CDATA[Stacktrace: AssertionError: expected 401 to be one of [ 200, 204 ]
+   at Object.eval sandbox-script.js:1:8).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="RBAC / Authenticated identity matches token" id="c5430394-dd83-4c50-a17c-7785fd6190c2" timestamp="2026-11-11T09:16:37.721Z" tests="1" failures="1" errors="0" time="0.035">
+    <testcase name="identity endpoint succeeds" time="0.035" classname="RbacAuthenticatedIdentityMatchesToken">
+      <failure type="AssertionFailure" message="expected response to have status code 200 but got 401">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: lms-backend-regression.]]>
+        <![CDATA[Collection name: LMS Backend - RBAC, Courses and Payments.]]>
+        <![CDATA[Request name: RBAC / Authenticated identity matches token.]]>
+        <![CDATA[Test description: identity endpoint succeeds.]]>
+        <![CDATA[Error message: expected response to have status code 200 but got 401.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 200 but got 401
+   at Object.eval sandbox-script.js:1:9).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="Courses and workflow / List public courses" id="77dd394e-d935-424c-b792-f3ba9db04e6b" timestamp="2026-11-11T09:16:37.721Z" tests="1" failures="1" errors="1" time="0.083">
+    <system-err><![CDATA[Iteration: 0
+
+---
+testScriptError: Unexpected token '<' at 1:1
+<script> Sfdump = window.Sfdump || (function (doc) { doc.documentElement.classL
+^
+---
+]]></system-err>
+    <testcase name="public courses endpoint succeeds" time="0.083" classname="CoursesAndWorkflowListPublicCourses">
+      <failure type="AssertionFailure" message="expected response to have status code 200 but got 500">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: lms-backend-regression.]]>
+        <![CDATA[Collection name: LMS Backend - RBAC, Courses and Payments.]]>
+        <![CDATA[Request name: Courses and workflow / List public courses.]]>
+        <![CDATA[Test description: public courses endpoint succeeds.]]>
+        <![CDATA[Error message: expected response to have status code 200 but got 500.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 200 but got 500
+   at Object.eval sandbox-script.js:1:10).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="Courses and workflow / Student course detail" id="f0da764f-0273-4ab2-8e3c-4d931f971650" timestamp="2026-11-11T09:16:37.721Z" tests="1" failures="0" errors="0" time="0.028">
+    <testcase name="course detail is reachable" time="0.028" classname="CoursesAndWorkflowStudentCourseDetail"/>
+  </testsuite>
+  <testsuite name="Courses and workflow / Create course - web session flow (opt-in)" id="07d7f9fa-6552-40cc-8e95-da6c511e36c5" timestamp="2026-11-11T09:16:37.721Z" tests="1" failures="0" errors="0" time="0.769">
+    <testcase name="course creation skipped: web_session_cookie and web_csrf_token are not configured" time="0.769" classname="CoursesAndWorkflowCreateCourseWebSessionFlowOptIn"/>
+  </testsuite>
+  <testsuite name="Payments / Student cart is available" id="606af947-6f29-4425-84c7-26b31cfac5db" timestamp="2026-11-11T09:16:37.721Z" tests="1" failures="1" errors="0" time="0.042">
+    <testcase name="student cart endpoint succeeds" time="0.042" classname="PaymentsStudentCartIsAvailable">
+      <failure type="AssertionFailure" message="expected 401 to be one of [ 200, 204 ]">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: lms-backend-regression.]]>
+        <![CDATA[Collection name: LMS Backend - RBAC, Courses and Payments.]]>
+        <![CDATA[Request name: Payments / Student cart is available.]]>
+        <![CDATA[Test description: student cart endpoint succeeds.]]>
+        <![CDATA[Error message: expected 401 to be one of [ 200, 204 ].]]>
+        <![CDATA[Stacktrace: AssertionError: expected 401 to be one of [ 200, 204 ]
+   at Object.eval sandbox-script.js:1:13).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="Payments / Payment checkout requires authentication" id="273cd250-b858-4890-b603-2673e2d844c4" timestamp="2026-11-11T09:16:37.721Z" tests="1" failures="0" errors="0" time="0.032">
+    <testcase name="payment endpoint rejects unauthenticated request" time="0.032" classname="PaymentsPaymentCheckoutRequiresAuthentication"/>
+  </testsuite>
+  <testsuite name="Payments / Student payment checkout validation" id="0074c3db-504e-440f-b479-bcfdac11425e" timestamp="2026-11-11T09:16:37.721Z" tests="1" failures="1" errors="0" time="0.034">
+    <testcase name="payment endpoint validates request without charging a gateway" time="0.034" classname="PaymentsStudentPaymentCheckoutValidation">
+      <failure type="AssertionFailure" message="expected 401 to be one of [ 200, 400, 422 ]">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: lms-backend-regression.]]>
+        <![CDATA[Collection name: LMS Backend - RBAC, Courses and Payments.]]>
+        <![CDATA[Request name: Payments / Student payment checkout validation.]]>
+        <![CDATA[Test description: payment endpoint validates request without charging a gateway.]]>
+        <![CDATA[Error message: expected 401 to be one of [ 200, 400, 422 ].]]>
+        <![CDATA[Stacktrace: AssertionError: expected 401 to be one of [ 200, 400, 422 ]
+   at Object.eval sandbox-script.js:1:15).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="Payments / Logout revokes student token" id="ca5f5ae2-c2af-4bc8-8e49-9f595af24245" timestamp="2026-11-11T09:16:37.721Z" tests="1" failures="1" errors="0" time="0.031">
+    <testcase name="logout succeeds" time="0.031" classname="PaymentsLogoutRevokesStudentToken">
+      <failure type="AssertionFailure" message="expected response to have status code 200 but got 401">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: lms-backend-regression.]]>
+        <![CDATA[Collection name: LMS Backend - RBAC, Courses and Payments.]]>
+        <![CDATA[Request name: Payments / Logout revokes student token.]]>
+        <![CDATA[Test description: logout succeeds.]]>
+        <![CDATA[Error message: expected response to have status code 200 but got 401.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 200 but got 401
+   at Object.eval sandbox-script.js:1:16).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,649 @@
+/* ============================================================================
+   QUIZ OVERLAY — standard, professional, single-accent theme.
+   Palette matches the frontend's live quiz preview
+   (public/assets/js/quiz-preview-renderer.js, Bootstrap 5 defaults):
+   dark (#212529) for actions, green (#198754) / red (#dc3545) reserved for
+   the final pass/fail result only — never used to reveal per-answer
+   correctness. Neutral grays for everything else. No gradients, no
+   decorative multi-color effects, no per-client color customization.
+   ============================================================================ */
+
+/* ---------------------------------------------------------------------------
+   CORNER BUTTON — replaces the old fullscreen "Complete" popup. Sits
+   bottom-right, colored via the same --primary-color / --font-color
+   variables the header/footer/nav buttons already use, and never blocks
+   the content behind it. Only appears once the course has genuinely
+   finished.
+--------------------------------------------------------------------------- */
+.quiz-corner-btn {
+    position: fixed;
+    right: 20px;
+    bottom: 60px;
+    z-index: 99999;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border: 2px solid #fff;
+    border-radius: 999px;
+    background: var(--primary-color, #212529);
+    color: var(--font-color, #ffffff);
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 6px 18px -4px rgba(0, 0, 0, 0.35);
+    animation: qz-corner-pop 0.25s ease both;
+}
+
+.quiz-corner-btn:hover {
+    filter: brightness(0.92);
+}
+
+.quiz-corner-btn svg {
+    width: 15px;
+    height: 15px;
+}
+
+@keyframes qz-corner-pop {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------------------------------------------------------------------------
+   QUIZ PANEL — renders in the normal document flow of the CURRENT frame
+   (this document), not as a viewport-fixed layer. Fixed/absolute
+   positioning here is what caused clipping/height issues when this frame
+   is itself embedded inside the SCORM viewer's iframe.
+--------------------------------------------------------------------------- */
+#quiz-overlay {
+    --qz-dark: #212529;
+    --qz-dark-hover: #000000;
+    --qz-success: #198754;
+    --qz-success-alert-bg: #d1e7dd;
+    --qz-danger: #dc3545;
+    --qz-danger-alert-bg: #f8d7da;
+    --qz-ink: #212529;
+    --qz-muted: #6c757d;
+    --qz-border: #dee2e6;
+    --qz-border-strong: #adb5bd;
+    --qz-surface: #f8f9fa;
+
+    box-sizing: border-box;
+    position: relative;
+    width: 100%;
+    height: 100vh;              /* was: min-height: 100vh; */
+    margin: 0;
+    padding: 24px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, Helvetica, sans-serif;
+    color: var(--qz-ink);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-y: auto;           /* was: overflow-y: visible; */
+
+    background: #f5f5f5;
+
+    animation: qz-fadeIn 0.25s ease both;
+}
+
+#quiz-overlay * {
+    box-sizing: border-box;
+}
+#quiz-overlay::-webkit-scrollbar {
+    width: 8px;
+}
+#quiz-overlay::-webkit-scrollbar-thumb {
+    background: var(--qz-border-strong);
+    border-radius: 4px;
+}
+#quiz-overlay::before,
+#quiz-overlay::after {
+    content: "";
+    margin: auto 0;
+}
+
+@keyframes qz-fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* ---------------------------------------------------------------------------
+   CARD
+--------------------------------------------------------------------------- */
+.quiz-box {
+    position: relative;
+    width: 100%;
+    max-width: 680px;
+    flex-shrink: 0;
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 32px;
+    box-shadow: 0 10px 30px -8px rgba(17, 24, 39, 0.25);
+    overflow: hidden;
+}
+
+.qz-anim-pop {
+    animation: qz-popIn 0.25s ease both;
+}
+
+@keyframes qz-popIn {
+    0%   { opacity: 0; transform: translateY(10px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+.qz-anim-out {
+    animation: qz-popOut 0.15s ease both;
+}
+
+@keyframes qz-popOut {
+    to { opacity: 0; }
+}
+
+.quiz-title {
+    margin: 0 0 8px;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-align: center;
+}
+
+.quiz-subtitle {
+    margin: 0 0 24px;
+    color: var(--qz-muted);
+    font-size: 14.5px;
+    line-height: 1.55;
+    text-align: center;
+}
+
+/* ---------------------------------------------------------------------------
+   "VIDEO COMPLETE" / NEXT PROMPT SCREEN
+--------------------------------------------------------------------------- */
+.quiz-next-box {
+    text-align: center;
+    padding-top: 40px;
+}
+
+.quiz-badge-wrap {
+    position: relative;
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: var(--qz-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.quiz-badge-svg {
+    position: relative;
+    width: 80px;
+    height: 80px;
+    display: block;
+}
+
+.quiz-badge-circle {
+    stroke: #ffffff;
+    stroke-width: 3;
+    opacity: 0.3;
+}
+
+.quiz-badge-check {
+    stroke: #ffffff;
+    stroke-width: 4.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 40;
+    stroke-dashoffset: 40;
+    transition: stroke-dashoffset 0.4s ease 0.15s;
+}
+
+.quiz-badge-wrap.is-drawn .quiz-badge-check {
+    stroke-dashoffset: 0;
+}
+
+.quiz-btn-arrow {
+    width: 16px;
+    height: 16px;
+}
+
+.quiz-btn-arrow-left {
+    margin-right: 2px;
+}
+
+/* ---------------------------------------------------------------------------
+   PAGE HEADER + PROGRESS
+--------------------------------------------------------------------------- */
+.quiz-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.quiz-page-label {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--qz-muted);
+}
+
+.quiz-progress-track {
+    height: 6px;
+    border-radius: 99px;
+    background: var(--qz-surface);
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.quiz-progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 99px;
+    background: var(--qz-dark);
+    transition: width 0.25s ease;
+}
+
+/* ---------------------------------------------------------------------------
+   QUESTIONS
+--------------------------------------------------------------------------- */
+.quiz-page-questions {
+    margin-bottom: 4px;
+}
+
+.quiz-question {
+    border: 1px solid var(--qz-border);
+    background: var(--qz-surface);
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 14px;
+}
+
+.quiz-question:last-child {
+    margin-bottom: 0;
+}
+
+.quiz-question-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.quiz-question-number {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--qz-muted);
+}
+
+.quiz-question-hint {
+    font-size: 13px;
+    color: var(--qz-muted);
+}
+
+.quiz-question-text {
+    font-weight: 700;
+    margin: 0 0 12px;
+    font-size: 15.5px;
+    line-height: 1.4;
+}
+
+.quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.quiz-option {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--qz-border);
+    cursor: pointer;
+    font-size: 14.5px;
+    transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.quiz-option:hover {
+    background: rgba(0, 0, 0, .03);
+}
+
+.quiz-option.is-selected {
+    border-color: var(--qz-dark);
+}
+
+.quiz-option-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.quiz-option-indicator {
+    position: relative;
+    flex: 0 0 18px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2px solid var(--qz-border-strong);
+    transition: border-color 0.15s ease;
+}
+
+.quiz-option.is-selected .quiz-option-indicator {
+    border-color: var(--qz-dark);
+}
+
+.quiz-option-indicator::after {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border-radius: 50%;
+    background: var(--qz-dark);
+    transform: scale(0);
+    transition: transform 0.15s ease;
+}
+
+.quiz-option.is-selected .quiz-option-indicator::after {
+    transform: scale(1);
+}
+
+.quiz-option-checkbox .quiz-option-indicator {
+    border-radius: 5px;
+}
+
+.quiz-option-checkbox .quiz-option-indicator::after {
+    inset: 4px;
+    border-radius: 2px;
+}
+
+.quiz-option-text {
+    flex: 1;
+}
+
+/* ---------------------------------------------------------------------------
+   PAGE PILLS (navigator)
+--------------------------------------------------------------------------- */
+.quiz-page-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 16px 0 4px;
+}
+
+.quiz-page-pill {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    border: 1px solid var(--qz-border-strong);
+    background: #fff;
+    color: var(--qz-muted);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.quiz-page-pill-current {
+    border-color: var(--qz-dark);
+    background: var(--qz-dark);
+    color: #fff;
+    font-weight: 600;
+}
+
+.quiz-page-pill-answered {
+    border-color: var(--qz-dark);
+    color: var(--qz-dark);
+    font-weight: 600;
+}
+
+.quiz-page-pill-locked {
+    cursor: default;
+    opacity: .5;
+    pointer-events: none;
+}
+
+/* ---------------------------------------------------------------------------
+   PAGE ACTIONS + BUTTONS
+--------------------------------------------------------------------------- */
+.quiz-page-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+}
+
+.quiz-submit-btn {
+    display: block;
+    width: 100%;
+    padding: 12px 24px;
+    background: var(--qz-dark);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 15.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.quiz-submit-btn:hover {
+    background: var(--qz-dark-hover);
+}
+
+.quiz-submit-btn:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.quiz-submit-btn-inline {
+    width: auto;
+    padding: 9px 20px;
+    font-size: 14px;
+}
+
+.quiz-btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 18px;
+    background: #fff;
+    color: var(--qz-ink);
+    border: 1px solid var(--qz-border-strong);
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.quiz-btn-outline:hover {
+    background: var(--qz-surface);
+    border-color: var(--qz-dark);
+}
+
+.quiz-next-cta {
+    width: auto;
+    margin: 0 auto;
+    padding: 12px 28px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* ---------------------------------------------------------------------------
+   RESULT SCREEN
+--------------------------------------------------------------------------- */
+.quiz-result-box {
+    text-align: center;
+    padding-top: 12px;
+}
+
+.quiz-result-icon-wrap {
+    position: relative;
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 16px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.quiz-result-icon-wrap.is-pass {
+    background: var(--qz-success);
+}
+
+.quiz-result-icon-wrap.is-fail {
+    background: var(--qz-danger);
+}
+
+.quiz-result-icon-wrap svg {
+    width: 32px;
+    height: 32px;
+    stroke: #fff;
+    fill: none;
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.quiz-score-detail {
+    color: var(--qz-muted);
+    font-size: 14.5px;
+    margin: 0 0 16px;
+}
+
+.quiz-result-note {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--qz-muted);
+}
+
+/* ---------------------------------------------------------------------------
+   ANSWER REVIEW — shown on the result screen when QUIZ_SHOW_ANSWERS is on.
+   Read-only recap of every question: the learner's own selection is
+   highlighted red if wrong, the correct option(s) are always highlighted
+   green, and untouched options stay neutral.
+--------------------------------------------------------------------------- */
+.quiz-review {
+    margin-top: 20px;
+    text-align: left;
+}
+
+.quiz-review-title {
+    margin: 0 0 16px;
+    font-size: 17px;
+    font-weight: 700;
+    text-align: left;
+}
+
+.quiz-review-question {
+    border: 1px solid var(--qz-border);
+    background: var(--qz-surface);
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 14px;
+}
+
+.quiz-review-question:last-child {
+    margin-bottom: 0;
+}
+
+.quiz-review-question-text {
+    font-weight: 700;
+    margin: 0 0 12px;
+    font-size: 15px;
+    line-height: 1.4;
+}
+
+.quiz-review-options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.quiz-review-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--qz-border);
+    font-size: 14.5px;
+}
+
+.quiz-review-option.is-correct {
+    border-color: var(--qz-success);
+    background: var(--qz-success-alert-bg);
+}
+
+.quiz-review-option.is-incorrect {
+    border-color: var(--qz-danger);
+    background: var(--qz-danger-alert-bg);
+}
+
+.quiz-review-option-icon {
+    flex: 0 0 18px;
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.quiz-review-option-icon svg {
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.quiz-review-option.is-correct .quiz-review-option-icon svg {
+    stroke: var(--qz-success);
+}
+
+.quiz-review-option.is-incorrect .quiz-review-option-icon svg {
+    stroke: var(--qz-danger);
+}
+
+.quiz-review-option-text {
+    flex: 1;
+}
+
+.quiz-review-note {
+    margin: 10px 0 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--qz-muted);
+}
+
+/* ---------------------------------------------------------------------------
+   RESPONSIVE
+--------------------------------------------------------------------------- */
+@media (max-width: 480px) {
+    #quiz-overlay {
+        padding: 14px;
+    }
+    .quiz-box {
+        padding: 22px 18px;
+        border-radius: 10px;
+    }
+    .quiz-title {
+        font-size: 19px;
+    }
+    .quiz-page-actions {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+}

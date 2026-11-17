@@ -1,0 +1,27 @@
+/* CEF LMS - basic chat layout. */
+.chat-users {
+    max-height: 520px;
+    overflow-y: auto;
+    border-right: 1px solid #e6eef2;
+}
+
+.chat-box {
+    display: flex;
+    flex-direction: column;
+    min-height: 420px;
+}
+
+#chat-user-image {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#chat-message {
+    border-radius: 999px;
+}
+
+#chat-send {
+    border-radius: 999px;
+    padding: 6px;
+}

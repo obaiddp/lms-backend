@@ -1,0 +1,309 @@
+/* ==========================================================================
+   CEF LMS - core frontend styles
+   --------------------------------------------------------------------------
+   The original vendor theme bundle was not included in this repository.
+   This file keeps the structure, brand palette and typography used by the
+   Blade views and provides the base components they rely on.
+   ========================================================================== */
+
+@font-face {
+    font-family: 'Aileron';
+    src: url('../fonts/aileron/aileron.otf') format('opentype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Aileron';
+    src: url('../fonts/aileron/aileron2.otf') format('opentype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    --primary-color: #1BA0DB;
+    --secondary-color: #57BF99;
+    --accent-color: #FFA439;
+    --dark-text: #333333;
+    --light-text: #5F6C72;
+    --success-color: #45C881;
+    --background-color: #f8f9fa;
+    --border-color: #e5e5e5;
+    --heading-color: #040453;
+    --theme-color: #024a6a;
+    --body-font-family: 'Aileron', 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--body-font-family);
+    color: var(--dark-text);
+    background-color: var(--background-color);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.aileron,
+.aileron2,
+.font-aileron {
+    font-family: var(--body-font-family);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--body-font-family);
+    color: var(--heading-color);
+    font-weight: 700;
+}
+
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: color .2s ease-in-out;
+}
+
+a:hover {
+    color: var(--theme-color);
+}
+
+img {
+    max-width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   Small utilities used by the Blade views
+   -------------------------------------------------------------------------- */
+.grayNew {
+    color: var(--light-text) !important;
+}
+
+.font-bold {
+    font-weight: 700 !important;
+}
+
+.font-14 {
+    font-size: 14px !important;
+}
+
+.text-sm {
+    font-size: .875rem !important;
+}
+
+.h-90 {
+    height: 90% !important;
+}
+
+.\!rounded {
+    border-radius: .5rem !important;
+}
+
+.fw-light {
+    font-weight: 300 !important;
+}
+
+.direction-rtl {
+    direction: rtl;
+    text-align: right;
+}
+
+/* --------------------------------------------------------------------------
+   Buttons
+   -------------------------------------------------------------------------- */
+.theme-btn,
+.btn-login {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    padding: .75rem 1.5rem;
+    border: 0;
+    border-radius: .5rem;
+    background: linear-gradient(135deg, var(--primary-color), var(--theme-color));
+    color: #fff;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    box-shadow: 0 8px 18px rgba(2, 74, 106, .16);
+}
+
+.theme-btn:hover,
+.btn-login:hover {
+    color: #fff;
+    transform: translateY(-1px);
+    box-shadow: 0 12px 24px rgba(2, 74, 106, .22);
+}
+
+.theme-btn:disabled,
+.btn-login:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.theme-button1,
+.theme-button3 {
+    background: linear-gradient(135deg, var(--primary-color), var(--theme-color));
+}
+
+.btn-login {
+    padding: .45rem 1rem;
+    font-size: .85rem;
+    border-radius: .35rem;
+}
+
+/* --------------------------------------------------------------------------
+   Cards / surfaces
+   -------------------------------------------------------------------------- */
+.radius-4,
+.radius-8,
+.radius-12 {
+    border-radius: .75rem;
+}
+
+.bg-white {
+    background-color: #fff !important;
+}
+
+.shadow-sm {
+    box-shadow: 0 2px 10px rgba(15, 23, 42, .06) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Forms
+   -------------------------------------------------------------------------- */
+.form-control,
+.form-select {
+    border-color: var(--border-color);
+    border-radius: .5rem;
+    padding: .6rem .85rem;
+    color: var(--dark-text);
+    background-color: #fff;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 .2rem rgba(27, 160, 219, .15);
+}
+
+.form-label,
+label {
+    color: var(--dark-text);
+    font-weight: 600;
+}
+
+/* Select2 keeps the Bootstrap look */
+.select2-container--default .select2-selection--single,
+.select2-container--default .select2-selection--multiple {
+    min-height: 42px;
+    border-color: var(--border-color);
+    border-radius: .5rem;
+    padding: .25rem .45rem;
+}
+
+.select2-container--default .select2-selection--single .select2-selection__arrow {
+    height: 40px;
+}
+
+/* --------------------------------------------------------------------------
+   Navbar / footer (fallback for the legacy partials)
+   -------------------------------------------------------------------------- */
+.navbar {
+    background-color: #fff;
+    box-shadow: 0 2px 14px rgba(15, 23, 42, .06);
+    padding-top: .65rem;
+    padding-bottom: .65rem;
+    transition: box-shadow .2s ease, padding .2s ease;
+}
+
+.navbar.navbar-scrolled,
+.navbar.scrolled {
+    padding-top: .35rem;
+    padding-bottom: .35rem;
+    box-shadow: 0 6px 22px rgba(15, 23, 42, .12);
+}
+
+.navbar .nav-link {
+    color: var(--dark-text);
+    font-weight: 600;
+    font-size: .92rem;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+    color: var(--primary-color);
+}
+
+.main-menu-collapse {
+    transition: transform .25s ease-in-out;
+}
+
+.site-footer,
+footer {
+    background-color: #0b2c3d;
+    color: #d7e3e9;
+}
+
+.site-footer a,
+footer a {
+    color: #d7e3e9;
+}
+
+.site-footer a:hover,
+footer a:hover {
+    color: #fff;
+}
+
+/* --------------------------------------------------------------------------
+   Preloader
+   -------------------------------------------------------------------------- */
+#preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+}
+
+#preloader_status img {
+    max-width: 90px;
+}
+
+/* --------------------------------------------------------------------------
+   Toasts / alerts
+   -------------------------------------------------------------------------- */
+.toast-container {
+    z-index: 10900;
+}
+
+.alert {
+    border-radius: .5rem;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive helpers
+   -------------------------------------------------------------------------- */
+@media (max-width: 991.98px) {
+    .navbar .navbar-collapse {
+        background: #fff;
+        padding: 1rem;
+        border-radius: .75rem;
+        box-shadow: 0 12px 30px rgba(15, 23, 42, .12);
+    }
+}
+
+@media (max-width: 575.98px) {
+    .theme-btn,
+    .btn-login {
+        width: 100%;
+    }
+}

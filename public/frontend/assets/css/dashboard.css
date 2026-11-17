@@ -1,0 +1,799 @@
+/* ==========================================================================
+   CEF LMS - student / instructor / coordinator dashboard
+   --------------------------------------------------------------------------
+   Shared by:
+     resources/views/frontend/student/studentDashboard.blade.php
+     resources/views/instructor/instructorDashboard.blade.php
+     resources/views/coordinator/coordinatorDashboard.blade.php
+   and their iframe home pages.
+
+   The classes below are the ones used by those Blade views.  The palette and
+   typography follow the rest of the CEF interface (Aileron, teal #024a6a and
+   blue #1BA0DB).
+   ========================================================================== */
+
+:root {
+    --dash-primary: #024a6a;
+    --dash-primary-soft: rgba(2, 74, 106, .08);
+    --dash-accent: #1BA0DB;
+    --dash-bg: #f4f7f9;
+    --dash-card: #ffffff;
+    --dash-text: #1f2d33;
+    --dash-muted: #6b7c85;
+    --dash-border: #e3ebef;
+    --dash-radius: 14px;
+    --dash-shadow: 0 8px 24px rgba(15, 42, 54, .06);
+    --dash-sidebar-width: 272px;
+    --dash-sidebar-rail: 86px;
+}
+
+/* --------------------------------------------------------------------------
+   Shell
+   -------------------------------------------------------------------------- */
+.student-new-dashboard {
+    display: flex;
+    min-height: 100vh;
+    background: var(--dash-bg);
+    color: var(--dash-text);
+    font-family: 'Aileron', 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+.student-new-dashboard *,
+.student-new-dashboard *::before,
+.student-new-dashboard *::after {
+    box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------------------
+   Sidebar
+   -------------------------------------------------------------------------- */
+.student-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 1040;
+    display: flex;
+    flex-direction: column;
+    width: var(--dash-sidebar-width);
+    padding: 1.1rem 1rem 1.25rem;
+    overflow-y: auto;
+    background: #fff;
+    border-right: 1px solid var(--dash-border);
+    box-shadow: 8px 0 30px rgba(15, 42, 54, .04);
+    transform: translateX(-100%);
+    transition: transform .28s ease, width .28s ease;
+}
+
+.student-sidebar:not(.collapsed):not(.collapsed2) {
+    transform: translateX(0);
+}
+
+.student-sidebar.collapsed,
+.student-sidebar.collapsed2 {
+    transform: translateX(-100%);
+}
+
+.stu-logo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    padding: .35rem .35rem 1rem;
+    border-bottom: 1px solid var(--dash-border);
+}
+
+.stu-logo a {
+    display: inline-flex;
+    align-items: center;
+}
+
+.stu-logo-img {
+    max-width: 150px;
+    max-height: 42px;
+    object-fit: contain;
+}
+
+.stu-menu-toggle2,
+.stu-menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+    background: var(--dash-primary-soft);
+    cursor: pointer;
+    transition: background .2s ease;
+}
+
+.stu-menu-toggle2:hover,
+.stu-menu-toggle:hover {
+    background: rgba(2, 74, 106, .16);
+}
+
+.stu-menu-toggle2 svg,
+.stu-menu-toggle svg {
+    width: 20px;
+    height: 20px;
+}
+
+.stu-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .2rem;
+    padding: 1.25rem .5rem 1rem;
+    text-align: center;
+    border-bottom: 1px solid var(--dash-border);
+}
+
+.stu-img {
+    width: 72px;
+    height: 72px;
+    margin-bottom: .45rem;
+    border-radius: 50%;
+    border: 3px solid #fff;
+    object-fit: cover;
+    background: var(--dash-primary-soft);
+    box-shadow: 0 6px 16px rgba(15, 42, 54, .12);
+}
+
+.stu-name {
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    color: var(--dash-primary);
+    font-size: .98rem;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.stu-email {
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    color: var(--dash-muted);
+    font-size: .78rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.student-menu {
+    display: flex;
+    flex-direction: column;
+    gap: .3rem;
+    margin-top: 1rem;
+}
+
+.student-menu hr {
+    margin: .6rem 0;
+    border-color: var(--dash-border);
+    opacity: 1;
+}
+
+.stu-menu-item {
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+    padding: .72rem .85rem;
+    border-radius: 10px;
+    color: var(--dash-primary);
+    font-size: .9rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    transition: background .18s ease, color .18s ease, transform .18s ease;
+}
+
+.stu-menu-item .icon {
+    display: inline-flex;
+    flex: 0 0 22px;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+}
+
+.stu-menu-item .icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+.stu-menu-item:hover {
+    background: var(--dash-primary-soft);
+    color: var(--dash-accent);
+}
+
+.stu-menu-item.active {
+    background: linear-gradient(135deg, var(--dash-primary), #0a6588);
+    color: #fff;
+    box-shadow: 0 8px 18px rgba(2, 74, 106, .22);
+}
+
+.stu-menu-item.active .icon svg path,
+.stu-menu-item.active .icon svg circle,
+.stu-menu-item.active .icon svg rect,
+.stu-menu-item.active .icon svg line {
+    stroke: currentColor !important;
+    fill: currentColor;
+}
+
+.stu-visit-website {
+    margin-top: auto;
+    padding-top: 1.1rem;
+}
+
+.stu-visit-website-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .55rem;
+    padding: .72rem .9rem;
+    border-radius: 10px;
+    background: var(--dash-primary);
+    color: #fff;
+    font-size: .88rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background .18s ease, transform .18s ease;
+}
+
+.stu-visit-website-btn:hover {
+    background: #0a6588;
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+.stu-visit-website-btn .icon,
+.stu-visit-website-btn svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* --------------------------------------------------------------------------
+   Main column / navbar
+   -------------------------------------------------------------------------- */
+.student-dashboard-content {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 100vh;
+    margin-left: 0;
+}
+
+.student-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: .85rem 1.5rem;
+    background: rgba(255, 255, 255, .95);
+    border-bottom: 1px solid var(--dash-border);
+    backdrop-filter: blur(8px);
+}
+
+.student-navbar .student-name-nav {
+    color: var(--dash-primary);
+    font-size: .92rem;
+    font-weight: 600;
+}
+
+.student-navbar .navbar-header {
+    color: var(--dash-primary);
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.stu-view-content {
+    flex: 1 1 auto;
+    padding: 1.1rem;
+}
+
+.iframe-content,
+.stu-view-content iframe {
+    display: block;
+    width: 100%;
+    border: 0;
+    border-radius: var(--dash-radius);
+    background: transparent;
+}
+
+.student-footer {
+    padding: .9rem 1.5rem 1.2rem;
+    color: var(--dash-muted);
+    font-size: .8rem;
+    text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   Grid used by the iframe home pages
+   -------------------------------------------------------------------------- */
+.stu-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 1.25rem;
+    width: 100%;
+    padding: 1.1rem;
+    background: var(--dash-bg);
+}
+
+.stu-grid > h4,
+.stu-grid section > h4 {
+    grid-column: 1 / -1;
+    margin: 0 0 .9rem;
+    color: var(--dash-primary);
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.stu-grid-enrolled-courses,
+.stu-grid-blogs,
+.stu-grid-today-classes,
+.stu-grid-resources {
+    grid-column: span 8;
+}
+
+.stu-grid-chart-classes,
+.stu-grid-leaderboard {
+    grid-column: span 4;
+}
+
+.stu-grid > h4 {
+    margin-bottom: -.35rem;
+}
+
+.stu-grid-enrolled-courses > h4,
+.stu-grid-blogs > h4,
+.stu-grid-today-classes > h4,
+.stu-grid-resources > h4,
+.stu-grid-chart-classes > h4,
+.stu-grid-leaderboard > h4 {
+    margin: 0 0 .9rem;
+    color: var(--dash-primary);
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.stu-banner {
+    overflow: hidden;
+    border-radius: var(--dash-radius);
+    margin-bottom: 1rem;
+}
+
+.stu-banner-img {
+    display: block;
+    width: 100%;
+    max-height: 260px;
+    object-fit: cover;
+}
+
+/* --------------------------------------------------------------------------
+   Course cards
+   -------------------------------------------------------------------------- */
+.stu-grid-course-card {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+}
+
+.stu-grid-course-card-item {
+    display: flex;
+    flex-direction: column;
+    gap: .8rem;
+    padding: 1rem;
+    border: 1px solid var(--dash-border);
+    border-radius: var(--dash-radius);
+    background: var(--dash-card);
+    box-shadow: var(--dash-shadow);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.stu-grid-course-card-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(15, 42, 54, .1);
+}
+
+.stu-grid-course-card-item-progress {
+    position: relative;
+    height: 8px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #e8eff3;
+}
+
+.stu-grid-course-card-item-progress::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 75%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--dash-accent), var(--dash-primary));
+}
+
+.stu-grid-course-card-item-progress .progress-bar-text {
+    position: absolute;
+    top: -20px;
+    right: 0;
+    color: var(--dash-muted);
+    font-size: .72rem;
+    font-weight: 600;
+}
+
+.stu-grid-course-card-item-details {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: .55rem;
+}
+
+.stu-grid-course-card-item-title {
+    margin: 0;
+    color: var(--dash-primary);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.stu-grid-course-card-item-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .9rem;
+    color: var(--dash-muted);
+    font-size: .8rem;
+}
+
+.stu-grid-course-card-item-duration,
+.stu-grid-course-card-item-lessons {
+    display: inline-flex;
+    align-items: center;
+    gap: .3rem;
+}
+
+.stu-grid-course-card-item-duration svg,
+.stu-grid-course-card-item-lessons svg {
+    width: .95rem;
+    height: .95rem;
+}
+
+.stu-grid-course-card-item-continue-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-start;
+    padding: .5rem 1rem;
+    border-radius: 8px;
+    background: var(--dash-primary);
+    color: #fff;
+    font-size: .8rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background .18s ease;
+}
+
+.stu-grid-course-card-item-continue-btn:hover {
+    background: var(--dash-accent);
+    color: #fff;
+}
+
+/* --------------------------------------------------------------------------
+   Today's classes
+   -------------------------------------------------------------------------- */
+.stu-grid-today-classes-card {
+    display: grid;
+    gap: .75rem;
+    padding: 1rem;
+    border: 1px solid var(--dash-border);
+    border-radius: var(--dash-radius);
+    background: var(--dash-card);
+    box-shadow: var(--dash-shadow);
+}
+
+.stu-grid-today-classes-card-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: .65rem .8rem;
+    border-radius: 10px;
+    background: #f7fafb;
+}
+
+.stu-grid-today-classes-card-heading {
+    color: var(--dash-primary);
+    font-size: .85rem;
+    font-weight: 700;
+}
+
+.stu-grid-today-classes-card-text {
+    color: var(--dash-muted);
+    font-size: .8rem;
+}
+
+.stu-grid-today-classes-card-join-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: .45rem .9rem;
+    border-radius: 8px;
+    background: var(--dash-accent);
+    color: #fff;
+    font-size: .8rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.stu-grid-today-classes-card-join-btn:hover {
+    background: var(--dash-primary);
+    color: #fff;
+}
+
+/* --------------------------------------------------------------------------
+   Chart
+   -------------------------------------------------------------------------- */
+.stu-grid-chart-classes-card {
+    min-height: 300px;
+    padding: 1rem;
+    border: 1px solid var(--dash-border);
+    border-radius: var(--dash-radius);
+    background: var(--dash-card);
+    box-shadow: var(--dash-shadow);
+}
+
+.stu-grid-chart-classes-card #container {
+    width: 100%;
+    min-height: 270px;
+}
+
+/* --------------------------------------------------------------------------
+   Blogs
+   -------------------------------------------------------------------------- */
+.stu-grid-blogs-card {
+    display: grid;
+    gap: .9rem;
+    padding: 1rem;
+    border: 1px solid var(--dash-border);
+    border-radius: var(--dash-radius);
+    background: var(--dash-card);
+    box-shadow: var(--dash-shadow);
+}
+
+.stu-grid-blogs-card-item {
+    display: flex;
+    gap: .9rem;
+    padding-bottom: .9rem;
+    border-bottom: 1px solid var(--dash-border);
+}
+
+.stu-grid-blogs-card-item:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.stu-grid-blogs-card-item-img {
+    flex: 0 0 110px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #eef3f6;
+}
+
+.stu-grid-blogs-card-item-img img {
+    display: block;
+    width: 100%;
+    height: 78px;
+    object-fit: cover;
+}
+
+.stu-grid-blogs-card-item-data {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: .15rem;
+    min-width: 0;
+}
+
+.stu-grid-blogs-card-item-date {
+    color: var(--dash-muted);
+    font-size: .72rem;
+}
+
+.stu-grid-blogs-card-item-title {
+    color: var(--dash-primary);
+    font-size: .9rem;
+    font-weight: 700;
+}
+
+.stu-grid-blogs-card-item-desc {
+    display: -webkit-box;
+    overflow: hidden;
+    color: var(--dash-muted);
+    font-size: .78rem;
+    line-height: 1.45;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+/* --------------------------------------------------------------------------
+   Leaderboard
+   -------------------------------------------------------------------------- */
+.stu-grid-leaderboard-card {
+    display: grid;
+    gap: .55rem;
+    padding: 1rem;
+    border: 1px solid var(--dash-border);
+    border-radius: var(--dash-radius);
+    background: var(--dash-card);
+    box-shadow: var(--dash-shadow);
+}
+
+.stu-grid-leaderboard-card-item {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    padding: .55rem .65rem;
+    border-radius: 10px;
+    background: #f7fafb;
+}
+
+.stu-grid-leaderboard-card-item-rank {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--dash-primary);
+    color: #fff;
+    font-size: .75rem;
+    font-weight: 700;
+}
+
+.stu-grid-leaderboard-card-item-img {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.stu-grid-leaderboard-card-item-course {
+    flex: 1;
+    overflow: hidden;
+    color: var(--dash-text);
+    font-size: .8rem;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.stu-grid-leaderboard-card-item-rating {
+    color: var(--accent-color, #FFA439);
+    font-size: .8rem;
+    font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   Resources
+   -------------------------------------------------------------------------- */
+.stu-grid-resources-card {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: .9rem;
+    padding: 1rem;
+    border: 1px solid var(--dash-border);
+    border-radius: var(--dash-radius);
+    background: var(--dash-card);
+    box-shadow: var(--dash-shadow);
+}
+
+.stu-grid-resources-card-item {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    padding: .8rem;
+    border: 1px solid var(--dash-border);
+    border-radius: 10px;
+    background: #f9fbfc;
+}
+
+.stu-grid-resources-card-item-img {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 60px;
+}
+
+.stu-grid-resources-card-item-title {
+    color: var(--dash-primary);
+    font-size: .85rem;
+    font-weight: 700;
+}
+
+.stu-grid-resources-card-item-view-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-start;
+    padding: .4rem .8rem;
+    border-radius: 7px;
+    background: var(--dash-primary);
+    color: #fff;
+    font-size: .75rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.stu-grid-resources-card-item-view-btn:hover {
+    background: var(--dash-accent);
+    color: #fff;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive
+   -------------------------------------------------------------------------- */
+@media (min-width: 992px) {
+    .student-sidebar:not(.collapsed):not(.collapsed2) ~ .student-dashboard-content {
+        margin-left: var(--dash-sidebar-width);
+    }
+}
+
+@media (max-width: 1199.98px) {
+    .stu-grid-enrolled-courses,
+    .stu-grid-blogs,
+    .stu-grid-today-classes,
+    .stu-grid-resources,
+    .stu-grid-chart-classes,
+    .stu-grid-leaderboard {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .stu-view-content {
+        padding: .75rem;
+    }
+
+    .stu-grid {
+        gap: .9rem;
+        padding: .75rem;
+    }
+
+    .student-navbar {
+        padding: .7rem 1rem;
+    }
+
+    .stu-grid-blogs-card-item-img {
+        flex-basis: 84px;
+    }
+
+    .stu-grid-blogs-card-item-img img {
+        height: 64px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .stu-logo-img {
+        max-width: 120px;
+    }
+
+    .stu-grid-course-card {
+        grid-template-columns: 1fr;
+    }
+
+    .stu-grid-blogs-card-item {
+        flex-direction: column;
+    }
+
+    .stu-grid-blogs-card-item-img {
+        flex-basis: auto;
+    }
+
+    .stu-grid-blogs-card-item-img img {
+        height: 140px;
+    }
+}

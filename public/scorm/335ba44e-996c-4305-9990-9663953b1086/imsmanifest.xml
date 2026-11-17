@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest identifier="com.example.scorm2004.IT-Presentation-OCT-Progress" version="1"
+ xmlns="http://www.imsglobal.org/xsd/imscp_v1p1"
+ xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_v1p3"
+ xmlns:imsss="http://www.imsglobal.org/xsd/imsss"
+ xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+ xsi:schemaLocation="http://www.imsglobal.org/xsd/imscp_v1p1 imscp_v1p1.xsd
+ http://www.adlnet.org/xsd/adlcp_v1p3 adlcp_v1p3.xsd
+ http://www.imsglobal.org/xsd/imsss imsss_v1p0.xsd">
+  <metadata>
+    <schema>ADL SCORM</schema>
+    <schemaversion>2004 3rd Edition</schemaversion>
+  </metadata>
+  <organizations default="IT-Presentation-OCT-Progress">
+    <organization identifier="IT-Presentation-OCT-Progress">
+      <title>IT-Presentation-OCT-Progress</title>
+      <item identifier="item1" identifierref="resource1">
+        <title>IT-Presentation-OCT-Progress</title>
+        <adlcp:masteryscore>80</adlcp:masteryscore>
+        <adlcp:completionThreshold>1.0</adlcp:completionThreshold>
+      </item>
+    </organization>
+  </organizations>
+  <resources>
+    <resource identifier="resource1" type="webcontent" adlcp:scormtype="sco" href="index.html">
+      <file href="index.html"/>
+    </resource>
+  </resources>
+</manifest>

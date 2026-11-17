@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>IT-Presentation-OCT-Progress</title>
+  <script src="scorm2004_api.js"></script>
+  <script src="assets/pdfjs/pdf.min.js"></script>
+  <link rel="stylesheet" type="text/css" href="assets/css/page.css">
+</head>
+<body>
+  <h2 style="text-align: center;">IT-Presentation-OCT-Progress</h2>
+
+  <div id="pdf-loader" class="loader-container">
+    <div class="loader"></div>
+    <div class="loading-text">Loading File...</div>
+  </div>
+
+  <div id="pdf-container" style="display: none;">
+    <canvas id="pdf-render"></canvas>
+    <input type="hidden" value="IT-Presentation-OCT-Progress.pdf" id="filename">
+  </div>
+
+  <div id="controls" style="text-align: center;">
+    <button onclick="prevPage()">Previous Page</button>
+    <span>Page <span id="page-num">1</span> / <span id="page-count">0</span></span>
+    <button onclick="nextPage()">Next Page</button>
+  </div>
+
+  <script src="assets/js/page.js"></script>
+</body>
+</html>

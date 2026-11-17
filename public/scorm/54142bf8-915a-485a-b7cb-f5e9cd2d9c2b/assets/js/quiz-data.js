@@ -1,0 +1,1 @@
+window.QUIZ_DATA_B64=null;window.QUIZ_HAS_QUESTIONS=false;window.QUIZ_SALT="";window.QUIZ_PASS_PERCENTAGE=70;window.QUIZ_PASS_MESSAGE="Great job! Your completion has been recorded.";window.QUIZ_FAIL_MESSAGE="Your score has been recorded.";window.QUIZ_QUESTIONS_PER_PAGE=1;window.QUIZ_RANDOM_SHUFFLE=false;window.QUIZ_SHOW_ANSWERS=false;window.QUIZ_COMPLETION_TRIGGER="result";

@@ -1,0 +1,29 @@
+
+services:
+  cef-mysql:
+    image: mysql:8.0
+    container_name: cef-mysql
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_DATABASE: lms_db
+      MYSQL_USER: lms_user
+      MYSQL_PASSWORD: lms_password
+      MYSQL_ROOT_PASSWORD: root_password
+    volumes:
+      - cef-mysql-data:/var/lib/mysql
+    networks:
+      - cef-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot_password"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+networks:
+  cef-network:
+
+volumes:
+  cef-mysql-data:
+

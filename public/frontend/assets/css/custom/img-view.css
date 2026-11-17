@@ -1,0 +1,22 @@
+/* CEF LMS - lightweight image preview helper. */
+.img-view-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(10, 25, 35, .78);
+}
+
+.img-view-modal.is-open {
+    display: flex;
+}
+
+.img-view-modal img {
+    max-width: 100%;
+    max-height: 86vh;
+    border-radius: 12px;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, .35);
+}

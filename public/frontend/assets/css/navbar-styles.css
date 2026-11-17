@@ -1,0 +1,914 @@
+/* ==========================================================================
+   CEF LMS - frontend header / navigation
+   --------------------------------------------------------------------------
+   The Blade navbar partial (frontend/layouts/navbar.blade.php) is shared by
+   the public pages and the instructor/coordinator/organization panels.
+   These rules provide the missing layout for the sticky header, desktop menu,
+   mobile off-canvas menu, search box, dropdowns and account buttons.
+   ========================================================================== */
+
+:root {
+    --nav-height: 82px;
+    --nav-brand: #024a6a;
+    --nav-accent: #1BA0DB;
+    --nav-muted: #5f6c72;
+    --nav-border: #e7eef2;
+    --nav-surface: #f4f8fa;
+}
+
+/* --------------------------------------------------------------------------
+   Sticky wrapper
+   -------------------------------------------------------------------------- */
+.menu-section-area {
+    position: relative;
+    z-index: 1030;
+    background: #fff;
+}
+
+.menu-section-area .sticky-header,
+.menu-section-area .navbar.sticky-header {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    width: 100%;
+}
+
+.menu-section-area .navbar {
+    min-height: var(--nav-height);
+    margin: 0;
+    padding: 0;
+    background: rgba(255, 255, 255, .98);
+    border-bottom: 1px solid var(--nav-border);
+    box-shadow: 0 2px 18px rgba(15, 42, 60, .06);
+    transition: box-shadow .2s ease, min-height .2s ease;
+}
+
+.menu-section-area .navbar.navbar-scrolled,
+.menu-section-area .navbar.scrolled {
+    min-height: 68px;
+    box-shadow: 0 8px 26px rgba(15, 42, 60, .12);
+}
+
+.menu-section-area .navbar > .container {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 1.25rem;
+    min-height: var(--nav-height);
+}
+
+/* --------------------------------------------------------------------------
+   Logo
+   -------------------------------------------------------------------------- */
+.navbar-img,
+.navbar-img-mobile {
+    display: inline-flex;
+    align-items: center;
+    flex: 0 0 auto;
+    text-decoration: none;
+}
+
+.navbar-img img,
+.navbar-img-mobile img {
+    display: block;
+    width: auto;
+    max-width: 190px;
+    max-height: 52px;
+    object-fit: contain;
+}
+
+/* --------------------------------------------------------------------------
+   Hamburger (mobile only)
+   -------------------------------------------------------------------------- */
+.navbar-toggler {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-left: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+    background: var(--nav-surface);
+    box-shadow: none;
+}
+
+.navbar-toggler:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(27, 160, 219, .2);
+}
+
+.navbar-toggler svg {
+    width: 26px;
+    height: 26px;
+}
+
+.navbar-toggler svg path {
+    fill: var(--nav-brand) !important;
+}
+
+/* The panel button block next to the hamburger is only used on small screens. */
+.panel-mobile {
+    display: none;
+}
+
+/* The panel markup contains list items outside a list; remove the marker. */
+.panel-mobile,
+.panel-mobile > li {
+    list-style: none;
+}
+
+.panel-mobile > li::marker {
+    content: none;
+}
+
+.mobile-menu-backdrop {
+    display: none;
+}
+
+/* --------------------------------------------------------------------------
+   Desktop menu
+   -------------------------------------------------------------------------- */
+.main-menu-collapse {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+@media (min-width: 992px) {
+    /* The markup ships with d-none and the mobile JS toggles d-block.  On
+       desktop the menu always has to be visible, so override the utility. */
+    .navbar .main-menu-collapse,
+    .navbar .main-menu-collapse.d-none {
+        display: flex !important;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+    }
+
+    .mobile-view,
+    .form-search-mobile {
+        display: none !important;
+    }
+
+    .panel-desktop {
+        display: flex;
+        align-items: center;
+    }
+}
+
+.header-nav-left-side {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+}
+
+.header-nav-left-side .navbar-nav {
+    flex-direction: row;
+    align-items: center;
+    gap: .15rem;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    padding: .55rem .85rem;
+    color: var(--nav-brand);
+    font-size: .94rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    border-radius: 8px;
+    transition: color .18s ease, background-color .18s ease;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link:focus,
+.navbar .nav-link.active {
+    color: var(--nav-accent);
+    background: rgba(27, 160, 219, .08);
+}
+
+.navbar .nav-link.dropdown-toggle::after {
+    margin-left: .15rem;
+    vertical-align: .15em;
+}
+
+/* --------------------------------------------------------------------------
+   Dropdowns (including nested category submenus)
+   -------------------------------------------------------------------------- */
+.navbar .navbar-nav > li > .dropdown-menu {
+    min-width: 250px;
+}
+
+.navbar .dropdown-menu {
+    min-width: 220px;
+    margin-top: .55rem;
+    padding: .45rem;
+    border: 1px solid var(--nav-border);
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 16px 40px rgba(15, 42, 60, .14);
+}
+
+.navbar .dropdown-item {
+    padding: .62rem .75rem;
+    border-radius: 8px;
+    color: var(--nav-brand);
+    font-size: .9rem;
+    font-weight: 500;
+    white-space: normal;
+}
+
+.navbar .dropdown-item:hover,
+.navbar .dropdown-item:focus,
+.navbar .dropdown-item.active {
+    background: var(--nav-surface);
+    color: var(--nav-accent);
+}
+
+/* A few legacy dropdown entries do not carry .dropdown-item. */
+.navbar .dropdown-menu > li > a:not(.dropdown-item) {
+    display: block;
+    padding: .62rem .75rem;
+    border-radius: 8px;
+    color: var(--nav-brand);
+    font-size: .9rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.navbar .dropdown-menu > li > a:not(.dropdown-item):hover,
+.navbar .dropdown-menu > li > a:not(.dropdown-item):focus {
+    background: var(--nav-surface);
+    color: var(--nav-accent);
+}
+
+/* Keep the nested submenu arrow on the same line as long labels. */
+.navbar .dropdown-menu .dropdown-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+}
+
+.navbar .dropdown-menu .dropdown-toggle::after {
+    margin-left: auto;
+    flex: 0 0 auto;
+}
+
+.navbar .dropdown-divider {
+    margin: .4rem .25rem;
+    border-color: var(--nav-border);
+}
+
+@media (min-width: 992px) {
+    .navbar .dropdown-menu > li {
+        position: relative;
+    }
+
+    .navbar .dropdown-menu > li > .submenu {
+        top: 0;
+        left: 100%;
+        margin-top: -.45rem;
+        margin-left: .25rem;
+    }
+
+    .navbar .dropdown-menu > li:hover > .submenu,
+    .navbar .dropdown-menu > li:focus-within > .submenu {
+        display: block;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Right side: search + account actions
+   -------------------------------------------------------------------------- */
+.header-right-nav {
+    display: flex;
+    align-items: center;
+    flex: 0 0 auto;
+    margin-left: auto;
+}
+
+.header-right-nav > ul {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Search toggle button */
+.search-hover {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--nav-surface);
+    cursor: pointer;
+    transition: background-color .18s ease;
+}
+
+.search-hover:hover {
+    background: #e6f3f9;
+}
+
+.search-hover svg,
+.form-search .input-group-text svg {
+    width: 19px;
+    height: 19px;
+}
+
+.search-hover svg path,
+.form-search .input-group-text svg path {
+    fill: var(--nav-brand) !important;
+}
+
+/* The JS toggles this form between display:none and display:block. */
+.form-search {
+    position: relative;
+    display: none;
+    width: min(290px, 30vw);
+    margin: 0;
+}
+
+.form-search .input-group,
+.form-search-mobile .input-group {
+    display: flex;
+    align-items: center;
+    padding: 4px 10px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: var(--nav-surface);
+    transition: border-color .18s ease, box-shadow .18s ease;
+}
+
+.form-search .input-group:focus-within,
+.form-search-mobile .input-group:focus-within {
+    border-color: rgba(27, 160, 219, .45);
+    box-shadow: 0 0 0 3px rgba(27, 160, 219, .12);
+}
+
+.form-search .input-group-text,
+.form-search-mobile .input-group-text {
+    padding: 0 .5rem 0 .15rem;
+    border: 0;
+    background: transparent;
+}
+
+.form-search .form-control,
+.form-search-mobile .form-control,
+.form-search input,
+.form-search-mobile input {
+    min-height: 34px;
+    padding: .25rem .35rem;
+    border: 0 !important;
+    border-radius: 999px;
+    outline: none;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: var(--nav-brand);
+    font-size: .88rem;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.form-search input[type="search"]::placeholder,
+.form-search-mobile input[type="search"]::placeholder {
+    color: #8a9aa5;
+}
+
+/* Search suggestions */
+.search-bar-suggestion-box,
+.search-bar-suggestion-box-mobile {
+    position: absolute;
+    top: calc(100% + .5rem);
+    left: 0;
+    right: 0;
+    z-index: 1060;
+    display: none !important;
+    max-height: 340px;
+    overflow-y: auto;
+    padding: .35rem;
+    border: 1px solid var(--nav-border);
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 16px 38px rgba(15, 42, 60, .15);
+}
+
+/* The partials keep d-block on the empty suggestion containers.  Only show
+   them once the AJAX search has actually appended result items. */
+.search-bar-suggestion-box:has(li),
+.search-bar-suggestion-box-mobile:has(li) {
+    display: block !important;
+}
+
+.search-bar-suggestion-box ul,
+.search-bar-suggestion-box-mobile ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.search-bar-suggestion-box li,
+.search-bar-suggestion-box-mobile li {
+    padding: .6rem .7rem;
+    border-radius: 8px;
+    color: var(--nav-brand);
+    font-size: .88rem;
+    cursor: pointer;
+}
+
+.search-bar-suggestion-box li:hover,
+.search-bar-suggestion-box-mobile li:hover {
+    background: var(--nav-surface);
+}
+
+/* Panel / dashboard buttons */
+.nav-panel-btn > a,
+.nav-panel-btn > .nav-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: .5rem .95rem;
+    border-radius: 8px;
+    background: rgba(2, 74, 106, .08);
+    color: var(--nav-brand);
+    font-size: .88rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.nav-panel-btn > a:hover,
+.nav-panel-btn > .nav-link:hover {
+    background: var(--nav-brand);
+    color: #fff;
+}
+
+/* Plain auth links */
+.menu-sign-in-btn > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: .5rem .7rem;
+    color: var(--nav-brand);
+    font-size: .9rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.menu-sign-in-btn > a:hover {
+    color: var(--nav-accent);
+}
+
+/* Sign-up CTA */
+.menu-sign-in-btn .theme-button1,
+.menu-sign-in-btn .btn-nav,
+.theme-button1.btn-nav {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: .6rem 1.15rem;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--nav-accent), var(--nav-brand));
+    color: #fff !important;
+    font-size: .88rem;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 8px 18px rgba(2, 74, 106, .18);
+    transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.menu-sign-in-btn .theme-button1:hover,
+.menu-sign-in-btn .btn-nav:hover,
+.theme-button1.btn-nav:hover {
+    color: #fff !important;
+    transform: translateY(-1px);
+    box-shadow: 0 12px 24px rgba(2, 74, 106, .25);
+}
+
+/* Round icon buttons: notifications, cart, avatar */
+.menu-round-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--nav-surface);
+    transition: background-color .18s ease;
+}
+
+.menu-round-btn:hover {
+    background: #e6f3f9;
+}
+
+.menu-round-btn > .nav-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border-radius: 50%;
+    color: var(--nav-brand);
+}
+
+.menu-round-btn svg {
+    width: 20px;
+    height: 20px;
+}
+
+.menu-round-btn .badge {
+    padding: .3em .48em;
+    font-size: .62rem;
+    border: 2px solid #fff;
+}
+
+.menu-user-btn img,
+.menu-user-btn .nav-link img {
+    width: 38px;
+    height: 38px;
+    border: 2px solid #dcebf2;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Account / notification dropdowns */
+.dropdown-menu-profile,
+.menu-notification-btn > .dropdown-menu {
+    min-width: 300px;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--nav-border);
+    border-radius: 14px;
+    box-shadow: 0 18px 46px rgba(15, 42, 60, .18);
+}
+
+.dropdown-user-info {
+    padding: 1rem;
+    background: var(--nav-surface);
+    border-bottom: 1px solid var(--nav-border);
+}
+
+.dropdown-user-info .user-img-wrap img {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.user-dropdown-item-box {
+    margin: 0;
+    padding: .35rem;
+    list-style: none;
+}
+
+.user-dropdown-item-box + .user-dropdown-item-box {
+    border-top: 1px solid var(--nav-border);
+}
+
+.user-dropdown-item-box .dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    padding: .6rem .75rem;
+    border-radius: 8px;
+    color: var(--nav-brand);
+    font-size: .88rem;
+}
+
+.user-dropdown-item-box .dropdown-item:hover {
+    background: var(--nav-surface);
+    color: var(--nav-accent);
+}
+
+.user-dropdown-item-box .iconify {
+    color: var(--nav-accent);
+    font-size: 1.05rem;
+}
+
+/* Notification tabs */
+.menu-notification-btn > .dropdown-menu {
+    width: 350px;
+    max-width: calc(100vw - 24px);
+}
+
+.menu-notification-tab-list {
+    gap: .35rem;
+    padding: .65rem .65rem 0;
+    border-bottom: 1px solid var(--nav-border);
+}
+
+.menu-notification-tab-list .nav-link {
+    padding: .45rem .8rem;
+    border-radius: 8px;
+    color: var(--nav-muted);
+    font-size: .82rem;
+    font-weight: 600;
+}
+
+.menu-notification-tab-list .nav-link.active {
+    background: rgba(27, 160, 219, .12);
+    color: var(--nav-brand);
+}
+
+.menu-notification-tab-content {
+    max-height: 330px;
+    overflow-y: auto;
+}
+
+.message-user-item {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    padding: .7rem .85rem;
+    border-bottom: 1px solid var(--nav-border);
+    color: var(--nav-brand);
+    text-decoration: none;
+}
+
+.message-user-item:hover {
+    background: var(--nav-surface);
+}
+
+.message-user-item .user-img-wrap img {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.message-user-item h6,
+.message-user-item p {
+    margin: 0;
+}
+
+.message-user-item h6 {
+    font-size: .84rem;
+    font-weight: 600;
+}
+
+.message-user-item p {
+    color: var(--nav-muted);
+    font-size: .78rem;
+}
+
+.no-notification-found-box {
+    padding: 1.5rem 1rem;
+    color: var(--nav-muted);
+    font-size: .85rem;
+}
+
+.menu-notification-btn .dropdown-footer {
+    justify-content: center;
+    color: var(--nav-accent);
+    font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   Mobile off-canvas menu
+   -------------------------------------------------------------------------- */
+.mobile-view {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--nav-border);
+}
+
+.navbar-img-mobile img {
+    max-height: 44px;
+    max-width: 160px;
+}
+
+.nav-close-mobile {
+    width: 32px;
+    height: 32px;
+    cursor: pointer;
+    flex: 0 0 auto;
+}
+
+.form-search-mobile {
+    position: relative;
+    margin: 1rem 0;
+}
+
+@media (max-width: 991.98px) {
+    .navbar-toggler {
+        display: inline-flex;
+    }
+
+    .panel-mobile {
+        display: flex;
+        align-items: center;
+        margin-right: .35rem;
+    }
+
+    .panel-desktop {
+        display: none !important;
+    }
+
+    .navbar-img img {
+        max-height: 44px;
+        max-width: 160px;
+    }
+
+    .menu-section-area .navbar > .container {
+        gap: .5rem;
+    }
+
+    /* The JS adds d-block to open the menu. */
+    .main-menu-collapse {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 1070;
+        width: min(340px, 88vw);
+        height: 100vh;
+        padding: 1.1rem 1.1rem 2rem;
+        overflow-y: auto;
+        background: #fff;
+        border-right: 1px solid var(--nav-border);
+        box-shadow: 22px 0 60px rgba(15, 42, 60, .22);
+        transform: translateX(-105%);
+        transition: transform .22s ease;
+    }
+
+    body:has(.main-menu-collapse.d-block) {
+        overflow: hidden;
+    }
+
+    body:has(.main-menu-collapse.d-block) .mobile-menu-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 1060;
+        background: rgba(10, 25, 35, .4);
+    }
+
+    .main-menu-collapse.d-block {
+        display: block !important;
+        transform: translateX(0);
+    }
+
+    .main-menu-collapse .header-nav-left-side {
+        display: block;
+        margin-top: 1rem;
+    }
+
+    .main-menu-collapse .navbar-nav {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+    }
+
+    .main-menu-collapse .navbar .nav-link,
+    .main-menu-collapse .nav-link {
+        width: 100%;
+        padding: .8rem .2rem;
+        border-bottom: 1px solid var(--nav-border);
+        border-radius: 0;
+    }
+
+    .main-menu-collapse .dropdown-menu {
+        position: static !important;
+        min-width: 0;
+        width: 100%;
+        margin: .25rem 0 .5rem;
+        padding: .3rem .3rem .3rem .85rem;
+        border: 0;
+        border-left: 2px solid var(--nav-border);
+        border-radius: 0 8px 8px 0;
+        box-shadow: none;
+    }
+
+    .main-menu-collapse .submenu {
+        position: static !important;
+        margin: .2rem 0 .2rem .65rem;
+        border-left: 2px solid var(--nav-border);
+    }
+
+    .main-menu-collapse .header-right-nav {
+        display: block;
+        margin: 1rem 0 0;
+    }
+
+    .main-menu-collapse .header-right-nav > ul {
+        flex-direction: column;
+        align-items: stretch;
+        gap: .5rem;
+    }
+
+    .main-menu-collapse .form-search {
+        display: none !important;
+    }
+
+    /* The mobile panel already has the dedicated mobile search form. */
+    .main-menu-collapse .search-hover {
+        display: none !important;
+    }
+
+    .main-menu-collapse .menu-sign-in-btn > a,
+    .main-menu-collapse .nav-panel-btn > a,
+    .main-menu-collapse .nav-panel-btn > .nav-link {
+        width: 100%;
+        justify-content: flex-start;
+        border-bottom: 0;
+    }
+
+    .main-menu-collapse .menu-sign-in-btn .theme-button1,
+    .main-menu-collapse .menu-sign-in-btn .btn-nav {
+        justify-content: center;
+    }
+
+    .main-menu-collapse .menu-round-btn {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 10px;
+        background: transparent;
+    }
+
+    .main-menu-collapse .menu-round-btn > .nav-link {
+        width: 100%;
+        height: 44px;
+        justify-content: center;
+        border-radius: 10px;
+        background: var(--nav-surface);
+    }
+
+    .main-menu-collapse .menu-user-btn img {
+        width: 36px;
+        height: 36px;
+    }
+
+    .main-menu-collapse .dropdown-menu-profile,
+    .main-menu-collapse .menu-notification-btn > .dropdown-menu {
+        position: static !important;
+        width: 100%;
+        min-width: 0;
+        max-width: none;
+        margin-top: .35rem;
+        box-shadow: none;
+    }
+
+    .main-menu-collapse .search-bar-suggestion-box-mobile {
+        position: static;
+        max-height: 260px;
+        margin-top: .5rem;
+        box-shadow: none;
+    }
+}
+
+@media (max-width: 575.98px) {
+    :root {
+        --nav-height: 70px;
+    }
+
+    .main-menu-collapse {
+        width: 100vw;
+        max-width: 100vw;
+    }
+
+    .navbar-img img {
+        max-height: 38px;
+        max-width: 140px;
+    }
+
+    .navbar-img-mobile img {
+        max-height: 38px;
+    }
+
+    .search-hover,
+    .menu-round-btn {
+        width: 38px;
+        height: 38px;
+    }
+}
+
+/* RTL keeps the same layout, just mirrored. */
+.direction-rtl .main-menu-collapse {
+    left: auto;
+    right: 0;
+    border-right: 0;
+    border-left: 1px solid var(--nav-border);
+    transform: translateX(105%);
+    box-shadow: -22px 0 60px rgba(15, 42, 60, .22);
+}
+
+.direction-rtl .main-menu-collapse.d-block {
+    transform: translateX(0);
+}
