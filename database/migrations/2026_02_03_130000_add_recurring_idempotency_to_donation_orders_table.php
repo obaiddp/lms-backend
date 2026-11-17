@@ -15,9 +15,11 @@ return new class extends Migration
     public function up()
     {
         Schema::table('donation_orders', function (Blueprint $table) {
-            $table->unsignedBigInteger('recurring_schedule_id')->nullable()->after('is_monthly_cron')->comment('Set when order created by recurring cron');
-            $table->string('recurring_period', 32)->nullable()->after('recurring_schedule_id')->comment('Y-m for monthly, Y for annually');
-            $table->index(['recurring_schedule_id', 'recurring_period']);
+            $table->unsignedBigInteger('recurring_schedule_id')->nullable()->comment('Set when order created by recurring cron');
+            $table->string('recurring_period', 32)->nullable()->comment('Y-m for monthly, Y for annually');
+            // $table->index(['recurring_schedule_id', 'recurring_period']);
+            $table->unique(['recurring_schedule_id', 'recurring_period'], 'donation_orders_recurring_unique');
+
         });
     }
 
@@ -29,7 +31,8 @@ return new class extends Migration
     public function down()
     {
         Schema::table('donation_orders', function (Blueprint $table) {
-            $table->dropIndex(['recurring_schedule_id', 'recurring_period']);
+            //$table->dropIndex(['recurring_schedule_id', 'recurring_period']);
+            $table->dropUnique('donation_orders_recurring_unique');
             $table->dropColumn(['recurring_schedule_id', 'recurring_period']);
         });
     }
