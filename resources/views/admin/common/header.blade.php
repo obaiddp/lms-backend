@@ -26,8 +26,10 @@
                            @endif
 
                             <li class="admin-notification-menu position-relative">
-                                <a href="#" class="btn btn-dropdown site-language" id="dropdownNotification" data-bs-toggle="dropdown" aria-expanded="false">
+                                <a href="#" class="btn btn-dropdown site-language" id="dropdownNotification" data-bs-toggle="dropdown" aria-expanded="false" aria-label="{{ __('Notifications') }}">
+                                    @if(@$totalAdminNotifications > 0)
                                     <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">{{ @$totalAdminNotifications }}</span>
+                                    @endif
                                     <img src="{{asset('admin/images/icons/header/notification.svg')}}" alt="icon">
                                 </a>
                                 <!-- Notification Dropdown Start -->
@@ -70,14 +72,26 @@
                             </li>
 
                             <li>
-                                <a href="#" class="btn btn-dropdown site-language" id="dropdownLanguage" data-bs-toggle="dropdown" aria-expanded="false">
-                                    <img src="{{asset(selectedLanguage()->flag)}}" alt="icon">
+                                @php
+                                    $currentAdminLanguage = selectedLanguage();
+                                    $currentAdminFlag = $currentAdminLanguage->flag ?? null;
+                                @endphp
+                                <a href="#" class="btn btn-dropdown site-language" id="dropdownLanguage" data-bs-toggle="dropdown" aria-expanded="false" aria-label="{{ $currentAdminLanguage->language }}">
+                                    @if($currentAdminFlag && file_exists(public_path($currentAdminFlag)))
+                                        <img src="{{ asset($currentAdminFlag) }}" alt="{{ $currentAdminLanguage->language }}">
+                                    @else
+                                        <i class="fas fa-globe" aria-hidden="true"></i>
+                                    @endif
                                 </a>
                                 <ul class="dropdown-menu" aria-labelledby="dropdownLanguage">
                                     @foreach(appLanguages() as $app_lang)
                                         <li>
                                             <a class="dropdown-item" href="{{ url('/local/'.$app_lang->iso_code) }}">
-                                                <img src="{{asset($app_lang->flag)}}" alt="icon">
+                                                @if($app_lang->flag && file_exists(public_path($app_lang->flag)))
+                                                    <img src="{{ asset($app_lang->flag) }}" alt="{{ $app_lang->language }}">
+                                                @else
+                                                    <i class="fas fa-globe" aria-hidden="true"></i>
+                                                @endif
                                                 <span>{{$app_lang->language}}</span>
                                             </a>
                                         </li>
@@ -86,7 +100,7 @@
                                 </ul>
                             </li>
                             <li>
-                                <a href="#" class="btn btn-dropdown user-profile" id="dropdownUser" data-bs-toggle="dropdown" aria-expanded="false">
+                                <a href="#" class="btn btn-dropdown user-profile" id="dropdownUser" data-bs-toggle="dropdown" aria-expanded="false" aria-label="{{ __('Account') }}">
                                     <img src="{{getImageFile(auth::user()->image_path)}}" alt="icon">
                                 </a>
                                 <ul class="dropdown-menu" aria-labelledby="dropdownUser">

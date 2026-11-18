@@ -1,0 +1,327 @@
+/* --------------------------------------------------------------------------
+   Admin login (/manager)
+   -------------------------------------------------------------------------- */
+.loginPage.loginPage--admin {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 2.5rem 1.5rem !important;
+    background:
+        radial-gradient(circle at 10% 15%, rgba(13, 130, 185, .10), transparent 32%),
+        radial-gradient(circle at 90% 85%, rgba(138, 190, 65, .12), transparent 34%),
+        #f3f8fb !important;
+}
+
+.loginPage.loginPage--admin > section.bg-white {
+    width: 100%;
+    padding: 0 !important;
+    background: transparent !important;
+}
+
+.loginPage.loginPage--admin .home-page-container {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0;
+}
+
+.loginPage.loginPage--admin .row {
+    width: 100% !important;
+    max-width: 1180px;
+    min-height: 620px;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    overflow: hidden;
+    background: #fff !important;
+    border: 1px solid rgba(16, 42, 67, .06);
+    border-radius: 24px;
+    box-shadow: 0 32px 80px rgba(16, 42, 67, .16);
+    align-items: stretch !important;
+    flex-wrap: nowrap !important;
+}
+
+.loginPage.loginPage--admin .row > .col-md-6:first-child {
+    display: flex;
+    flex: 0 0 50%;
+    flex-direction: column;
+    justify-content: center;
+    max-width: 50%;
+    padding: 3.5rem 3.5rem !important;
+    background: #fff;
+}
+
+.loginPage.loginPage--admin .row > .col-md-6:last-child {
+    position: relative;
+    flex: 0 0 50%;
+    max-width: 50%;
+    min-height: 620px;
+    padding: 0 !important;
+    background: #eaf5fb;
+}
+
+/* Brand lock-up */
+.loginPage--admin .admin-login-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 1.75rem;
+}
+
+.loginPage--admin .admin-login-brand img {
+    width: 44px;
+    height: 44px;
+    padding: 6px;
+    object-fit: contain;
+    background: #f2f8fb;
+    border: 1px solid #e1edf4;
+    border-radius: 12px;
+}
+
+.loginPage--admin .admin-login-brand span {
+    color: #0b6fa4;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+}
+
+/* Heading and copy */
+.loginPage--admin .col-md-6 > .mb-1 h1 {
+    margin: 0 0 .4rem;
+    color: #102a43;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -.02em;
+}
+
+.loginPage--admin .col-md-6 > .mb-1 p {
+    margin: 0;
+    color: #627d98;
+    font-size: 14px;
+}
+
+/* Form */
+.loginPage--admin form {
+    margin-top: .25rem;
+}
+
+.loginPage--admin form label {
+    margin-bottom: 7px;
+    color: #243b53;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.loginPage--admin .form-control {
+    height: 48px !important;
+    padding: 0 14px !important;
+    color: #102a43 !important;
+    font-size: 14px !important;
+    background: #fbfdff !important;
+    border: 1px solid #d7e3ec !important;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+}
+
+.loginPage--admin .form-control.password {
+    padding-right: 46px !important;
+}
+
+.loginPage--admin .form-control:focus {
+    background: #fff !important;
+    border-color: #0d82b9 !important;
+    box-shadow: 0 0 0 3px rgba(13, 130, 185, .12) !important;
+}
+
+.loginPage--admin .form-control::placeholder {
+    height: auto !important;
+    color: #95a6b5 !important;
+    font-size: 13px !important;
+    opacity: 1;
+}
+
+.loginPage--admin #togglePassword {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    right: 8px !important;
+    color: #0b6fa4;
+}
+
+.loginPage--admin .text-danger {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: 12px;
+}
+
+/* Primary action */
+.loginPage--admin .theme-btn.theme-button1.theme-button3.w-100 {
+    height: 48px;
+    margin-top: .25rem;
+    color: #fff !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    letter-spacing: .2px;
+    background: linear-gradient(135deg, #0d82b9 0%, #085a86 100%) !important;
+    border: 0 !important;
+    border-radius: 10px !important;
+    box-shadow: 0 12px 24px rgba(13, 130, 185, .22) !important;
+}
+
+.loginPage--admin .theme-btn.theme-button1.theme-button3.w-100:hover {
+    background: linear-gradient(135deg, #0b74a6 0%, #064d73 100%) !important;
+    box-shadow: 0 14px 28px rgba(13, 130, 185, .28) !important;
+    transform: translateY(-1px);
+}
+
+.loginPage--admin form > a[href*="forget-password"] {
+    display: block;
+    margin-top: 14px;
+    color: #0b6fa4;
+    font-size: 13px;
+    font-weight: 500;
+    text-align: center;
+    text-decoration: none !important;
+}
+
+.loginPage--admin form > a[href*="forget-password"]:hover {
+    color: #085a86;
+    text-decoration: underline !important;
+}
+
+.loginPage--admin .admin-login-back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 1.25rem;
+    color: #627d98;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.loginPage--admin .admin-login-back:hover {
+    color: #0b6fa4;
+}
+
+/* Illustration carousel */
+.loginPage--admin .swiper.mySwiper {
+    width: 100%;
+    height: 100% !important;
+    min-height: 620px;
+    margin: 0;
+    overflow: hidden;
+    border-radius: 0 !important;
+}
+
+.loginPage--admin .swiper-wrapper,
+.loginPage--admin .swiper-slide {
+    height: 100% !important;
+}
+
+.loginPage--admin .swiper-slide {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(160deg, #e8f5fb, #dff0e6);
+}
+
+.loginPage--admin .swiper-slide img {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 0 !important;
+}
+
+.loginPage--admin .swiper-pagination {
+    bottom: 18px !important;
+}
+
+.loginPage--admin .swiper-pagination-bullet {
+    width: 8px;
+    height: 8px;
+    background: #0b6fa4;
+    opacity: .35;
+}
+
+.loginPage--admin .swiper-pagination-bullet-active {
+    width: 22px;
+    border-radius: 99px;
+    opacity: 1;
+}
+
+@media (max-width: 991.98px) {
+    .loginPage.loginPage--admin {
+        align-items: flex-start;
+        padding: 1.5rem 1rem !important;
+    }
+
+    .loginPage.loginPage--admin .row {
+        min-height: 0;
+        border-radius: 20px;
+        flex-wrap: wrap !important;
+    }
+
+    .loginPage.loginPage--admin .row > .col-md-6:first-child,
+    .loginPage.loginPage--admin .row > .col-md-6:last-child {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+
+    .loginPage.loginPage--admin .row > .col-md-6:first-child {
+        padding: 2.5rem 2rem !important;
+    }
+
+    .loginPage.loginPage--admin .row > .col-md-6:last-child,
+    .loginPage--admin .swiper.mySwiper {
+        min-height: 300px;
+        height: 300px !important;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .loginPage.loginPage--admin {
+        padding: 1rem .75rem !important;
+    }
+
+    .loginPage.loginPage--admin .row > .col-md-6:first-child {
+        padding: 1.75rem 1.25rem !important;
+    }
+
+    .loginPage--admin .col-md-6 > .mb-1 h1 {
+        font-size: 1.6rem;
+    }
+
+    .loginPage--admin .admin-login-brand {
+        margin-bottom: 1.25rem;
+    }
+
+    .loginPage.loginPage--admin .row > .col-md-6:last-child,
+    .loginPage--admin .swiper.mySwiper {
+        min-height: 240px;
+        height: 240px !important;
+    }
+}
+
+@media (max-height: 760px) and (min-width: 992px) {
+    .loginPage.loginPage--admin .row {
+        min-height: 560px;
+    }
+
+    .loginPage.loginPage--admin .row > .col-md-6:first-child {
+        padding: 2.25rem 3rem !important;
+    }
+
+    .loginPage.loginPage--admin .row > .col-md-6:last-child,
+    .loginPage--admin .swiper.mySwiper {
+        min-height: 560px;
+        height: 560px !important;
+    }
+}

@@ -23,6 +23,9 @@
     <meta name="twitter:description" content="{{ $metaData['meta_description'] }}">
     <meta name="twitter:image" content="{{ $metaData['og_image'] }}">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    @if(isset($fromAdmin) && $fromAdmin)
+        <link rel="stylesheet" href="{{ asset('frontend/assets/css/admin-login.css') }}?v={{ filemtime(public_path('frontend/assets/css/admin-login.css')) }}">
+    @endif
 
 @endsection
 
@@ -68,6 +71,12 @@
         <div class="home-page-container d-flex justify-content-center align-items-center">
         <div class="row bg-white justify-content-start align-items-center mt-4 px-3 xl:px-0" style="width: 100%;">
             <div class="col-md-6 p-0 ps-2.5">
+                @if(isset($fromAdmin) && $fromAdmin)
+                <div class="admin-login-brand">
+                    <img src="{{ getImageFile(get_option('app_logo')) }}" alt="{{ get_option('app_name') }}">
+                    <span>{{ __('Admin Portal') }}</span>
+                </div>
+                @endif
                 <div class="mb-1">
                     <h1 class="fs-5 text-black font-bold aileron">Welcome to CEF</h1>
                     <p style="font-size: 14px" class="aileron grayNew">Please enter your credentials</p>
@@ -127,6 +136,11 @@
                     <button type="submit" class="theme-btn aileron theme-button1 theme-button3 w-100 font-14 !rounded !fw-light">Login</button>
                     <a href="{{ route('forget-password') }}" class="aileron text-decoration-underline d-block text-center mb-3">Forgot Password</a>
                 </form>
+                @if(isset($fromAdmin) && $fromAdmin)
+                <a href="{{ route('main.index') }}" class="admin-login-back">
+                    <span aria-hidden="true">&larr;</span> {{ __('Back to website') }}
+                </a>
+                @endif
                 
                 {{-- <div class="divider d-flex align-items-center my-1">
                     <div class="divider-line flex-grow-1" style="border-top: 1px solid #D9D9D9;"></div>
@@ -354,7 +368,7 @@ document.addEventListener('DOMContentLoaded', function() {
             el: ".swiper-pagination",
         },
         slidesPerView: 1,
-        spaceBetween: 30,
+        spaceBetween: {{ (isset($fromAdmin) && $fromAdmin) ? 0 : 30 }},
         loop: true,
         autoplay: {
             delay: 2500,

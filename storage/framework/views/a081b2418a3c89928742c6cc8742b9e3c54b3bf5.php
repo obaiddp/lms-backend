@@ -26,8 +26,10 @@
                            <?php endif; ?>
 
                             <li class="admin-notification-menu position-relative">
-                                <a href="#" class="btn btn-dropdown site-language" id="dropdownNotification" data-bs-toggle="dropdown" aria-expanded="false">
+                                <a href="#" class="btn btn-dropdown site-language" id="dropdownNotification" data-bs-toggle="dropdown" aria-expanded="false" aria-label="<?php echo e(__('Notifications')); ?>">
+                                    <?php if(@$totalAdminNotifications > 0): ?>
                                     <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"><?php echo e(@$totalAdminNotifications); ?></span>
+                                    <?php endif; ?>
                                     <img src="<?php echo e(asset('admin/images/icons/header/notification.svg')); ?>" alt="icon">
                                 </a>
                                 <!-- Notification Dropdown Start -->
@@ -70,14 +72,26 @@
                             </li>
 
                             <li>
-                                <a href="#" class="btn btn-dropdown site-language" id="dropdownLanguage" data-bs-toggle="dropdown" aria-expanded="false">
-                                    <img src="<?php echo e(asset(selectedLanguage()->flag)); ?>" alt="icon">
+                                <?php
+                                    $currentAdminLanguage = selectedLanguage();
+                                    $currentAdminFlag = $currentAdminLanguage->flag ?? null;
+                                ?>
+                                <a href="#" class="btn btn-dropdown site-language" id="dropdownLanguage" data-bs-toggle="dropdown" aria-expanded="false" aria-label="<?php echo e($currentAdminLanguage->language); ?>">
+                                    <?php if($currentAdminFlag && file_exists(public_path($currentAdminFlag))): ?>
+                                        <img src="<?php echo e(asset($currentAdminFlag)); ?>" alt="<?php echo e($currentAdminLanguage->language); ?>">
+                                    <?php else: ?>
+                                        <i class="fas fa-globe" aria-hidden="true"></i>
+                                    <?php endif; ?>
                                 </a>
                                 <ul class="dropdown-menu" aria-labelledby="dropdownLanguage">
                                     <?php $__currentLoopData = appLanguages(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $app_lang): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
                                         <li>
                                             <a class="dropdown-item" href="<?php echo e(url('/local/'.$app_lang->iso_code)); ?>">
-                                                <img src="<?php echo e(asset($app_lang->flag)); ?>" alt="icon">
+                                                <?php if($app_lang->flag && file_exists(public_path($app_lang->flag))): ?>
+                                                    <img src="<?php echo e(asset($app_lang->flag)); ?>" alt="<?php echo e($app_lang->language); ?>">
+                                                <?php else: ?>
+                                                    <i class="fas fa-globe" aria-hidden="true"></i>
+                                                <?php endif; ?>
                                                 <span><?php echo e($app_lang->language); ?></span>
                                             </a>
                                         </li>
@@ -86,7 +100,7 @@
                                 </ul>
                             </li>
                             <li>
-                                <a href="#" class="btn btn-dropdown user-profile" id="dropdownUser" data-bs-toggle="dropdown" aria-expanded="false">
+                                <a href="#" class="btn btn-dropdown user-profile" id="dropdownUser" data-bs-toggle="dropdown" aria-expanded="false" aria-label="<?php echo e(__('Account')); ?>">
                                     <img src="<?php echo e(getImageFile(auth::user()->image_path)); ?>" alt="icon">
                                 </a>
                                 <ul class="dropdown-menu" aria-labelledby="dropdownUser">
