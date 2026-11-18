@@ -5,7 +5,7 @@
                 <div class="header__navbar">
                     @canany(['manage_dashboard','all_dashboard'])
                     <div class="header__navbar__left">
-                        <button class="sidebar-toggler">
+                        <button type="button" class="sidebar-toggler" aria-controls="admin-sidebar" aria-expanded="true" aria-label="{{ __('Toggle sidebar') }}">
                             <img src="{{asset('admin/images/icons/header/bars.svg')}}" alt="">
                         </button>
                         <a href="{{ route('main.index') }}" class="btn btn-blue">{{ __('Visit Site') }}</a>

@@ -112,6 +112,7 @@
     <link href="{{asset('frontend/assets/css/style.css')}}?v={{ filemtime(public_path('frontend/assets/css/style.css')) }}" rel="stylesheet">
     <link href="{{asset('frontend/assets/css/extra.css')}}" rel="stylesheet">
     <link rel="stylesheet" href="{{asset('frontend/assets/css/responsive.css')}}">
+    <link rel="stylesheet" href="{{ asset('frontend/assets/css/multi-step-form.css') }}?v={{ filemtime(public_path('frontend/assets/css/multi-step-form.css')) }}">
     <link rel="stylesheet" href="{{ asset('frontend/assets/css/navbar-styles.css') }}?v={{ filemtime(public_path('frontend/assets/css/navbar-styles.css')) }}">
     <link rel="icon" href="{{ getImageFile(get_option('app_fav_icon')) }}" type="image/png" sizes="16x16">
     <link rel="shortcut icon" href="{{ getImageFile(get_option('app_fav_icon')) }}" type="image/x-icon">

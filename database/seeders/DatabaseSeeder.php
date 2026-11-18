@@ -26,9 +26,11 @@ class DatabaseSeeder extends Seeder
 
         $this->call(DifficultyLevelSeeder::class);
 
-        
+        $this->call(CountrySeeder::class);
+        $this->call(StateSeeder::class);
+        $this->call(CitySeeder::class);
 
-        //         $this->call(CountrySeeder::class);
+
         // $this->call(CourseSeeder::class);
 
         //         $this->call(TagSeeder::class);
@@ -62,8 +64,6 @@ class DatabaseSeeder extends Seeder
 //         $this->call(InstructorSupportSeeder::class);
 //         $this->call(OurHistorySeeder::class);
 //         $this->call(CurrencySeeder::class);
-//         $this->call(StateSeeder::class);
-//         $this->call(CitySeeder::class);
 //         $this->call(BankSeeder::class);
 //         $this->call(SkillSeeder::class);
 //         $this->call(BadgeSeeder::class);

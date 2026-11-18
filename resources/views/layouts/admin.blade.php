@@ -169,7 +169,7 @@
 <script src="{{asset('admin/sweetalert2/sweetalert2.all.js')}}"></script>
 <script src="{{ asset('common/js/iconify.min.js') }}"></script>
 <script src="{{asset('admin/js/metisMenu.min.js')}}"></script>
-<script src="{{asset('admin/js/main.js')}}"></script>
+<script src="{{asset('admin/js/main.js')}}?v={{ filemtime(public_path('admin/js/main.js')) }}"></script>
 <script src="{{asset('common/js/select2.min.js')}}"></script>
 <script src="{{asset('admin/js/admin-custom.js')}}"></script>
 

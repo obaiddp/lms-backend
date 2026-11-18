@@ -113,6 +113,7 @@
     <link href="<?php echo e(asset('frontend/assets/css/style.css')); ?>?v=<?php echo e(filemtime(public_path('frontend/assets/css/style.css'))); ?>" rel="stylesheet">
     <link href="<?php echo e(asset('frontend/assets/css/extra.css')); ?>" rel="stylesheet">
     <link rel="stylesheet" href="<?php echo e(asset('frontend/assets/css/responsive.css')); ?>">
+    <link rel="stylesheet" href="<?php echo e(asset('frontend/assets/css/multi-step-form.css')); ?>?v=<?php echo e(filemtime(public_path('frontend/assets/css/multi-step-form.css'))); ?>">
     <link rel="stylesheet" href="<?php echo e(asset('frontend/assets/css/navbar-styles.css')); ?>?v=<?php echo e(filemtime(public_path('frontend/assets/css/navbar-styles.css'))); ?>">
     <link rel="icon" href="<?php echo e(getImageFile(get_option('app_fav_icon'))); ?>" type="image/png" sizes="16x16">
     <link rel="shortcut icon" href="<?php echo e(getImageFile(get_option('app_fav_icon'))); ?>" type="image/x-icon">

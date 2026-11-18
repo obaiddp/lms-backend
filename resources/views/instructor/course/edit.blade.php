@@ -517,7 +517,7 @@
 																																															class="theme-btn theme-button3">{{ __('Back') }}</a>
 																																								@endif
 
-																																								<button style="width: max-content !important; border-radius: 0.4rem !important;"
+																																								<button
 																																																type="submit"
 																																																class="theme-btn default-hover-btn theme-button1">{{ __('Save and
 																																																                                            continue') }}</button>
@@ -564,29 +564,3 @@
 				<link rel="stylesheet"
 										href="{{ asset('admin/css/custom/image-preview.css') }}">
 @endpush
-
-<style>
-				.close-btn-add-course {
-								position: absolute;
-								top: 1rem !important;
-								right: 0.4rem !important;
-								width: 3rem !important;
-				}
-
-				a.close-btn2-add-course {
-								display: flex;
-								justify-content: center;
-								align-items: center;
-								min-width: 1.5rem !important;
-								height: 1.5rem !important;
-								max-width: 1.5rem !important;
-								border-radius: 100%;
-				}
-
-				ul#progressbar {
-								position: sticky;
-								top: 5rem !important;
-								z-index: 998;
-								background: white;
-				}
-</style>

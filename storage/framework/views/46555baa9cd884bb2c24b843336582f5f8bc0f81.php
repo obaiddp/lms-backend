@@ -1,7 +1,7 @@
-<div class="sidebar__area">
+<div class="sidebar__area" id="admin-sidebar">
     <div class="sidebar__close">
-        <button class="close-btn">
-            <i class="fa fa-close"></i>
+        <button type="button" class="close-btn" aria-label="<?php echo e(__('Close sidebar')); ?>">
+            <i class="fa fa-times" aria-hidden="true"></i>
         </button>
     </div>
 

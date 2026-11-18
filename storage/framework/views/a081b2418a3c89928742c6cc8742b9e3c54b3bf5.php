@@ -5,7 +5,7 @@
                 <div class="header__navbar">
                     <?php if (app(\Illuminate\Contracts\Auth\Access\Gate::class)->any(['manage_dashboard','all_dashboard'])): ?>
                     <div class="header__navbar__left">
-                        <button class="sidebar-toggler">
+                        <button type="button" class="sidebar-toggler" aria-controls="admin-sidebar" aria-expanded="true" aria-label="<?php echo e(__('Toggle sidebar')); ?>">
                             <img src="<?php echo e(asset('admin/images/icons/header/bars.svg')); ?>" alt="">
                         </button>
                         <a href="<?php echo e(route('main.index')); ?>" class="btn btn-blue"><?php echo e(__('Visit Site')); ?></a>

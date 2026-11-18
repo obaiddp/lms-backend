@@ -116,43 +116,43 @@
                                             <?php endif; ?>
                                         </td>
                                         <td>
+                                            <div class="action__buttons">
+    <a href="<?php echo e(route('admin.course.assign_resources', [$course->id])); ?>" title="Resources" class="btn-action">
+        <i class="fa fa-book"></i>
+    </a>
 
-                                            <div class="">
-                                             
-                                                <a href="<?php echo e(route('admin.course.assign_resources', [$course->id])); ?>" title="Resources" class="btn btn-primary"><i class="fa fa-book"></i></a>
-                                             
-                                                <?php if($course->status == 1): ?>
-                                                <a href="<?php echo e(route('admin.course.status-change', [$course->uuid, 3])); ?>" class="btn-action hold-btn mr-30" title="Make as Hold">
-                                                    <?php echo e(__('Hold')); ?>
+    <?php if($course->status == 1): ?>
+        <a href="<?php echo e(route('admin.course.status-change', [$course->uuid, 3])); ?>" class="btn-action hold-btn" title="Make as Hold">
+            <?php echo e(__('Hold')); ?>
 
-                                                </a>
-                                                <?php elseif($course->status == 3 || $course->status == 0): ?>
-                                                <a href="<?php echo e(route('admin.course.status-change', [$course->uuid, 1])); ?>" class="btn-action approve-btn mr-30" title="Make as Active">
-                                                    <?php echo e(__('Approve')); ?>
+        </a>
+    <?php elseif($course->status == 3 || $course->status == 0): ?>
+        <a href="<?php echo e(route('admin.course.status-change', [$course->uuid, 1])); ?>" class="btn-action approve-btn" title="Make as Active">
+            <?php echo e(__('Approve')); ?>
 
-                                                </a>
-                                                <?php endif; ?>
+        </a>
+    <?php endif; ?>
 
-                                                <a href="<?php echo e(route('admin.course.view', [$course->uuid])); ?>" class="btn-action mr-30" title="View Details">
-                                                    <img src="<?php echo e(asset('admin/images/icons/eye-2.svg')); ?>" alt="eye">
-                                                </a>
-                                                <?php if($course->course_type == 1|| $course->course_type == 2): ?>
-                                                <a target="_blank" href="<?php echo e(route('admin.course.edit', [$course->uuid])); ?>" class="btn-action mr-30" title="Edit Details">
-                                                    <img src="<?php echo e(asset('admin/images/icons/edit.svg')); ?>" alt="edit">
-                                                </a>
-                                                <?php elseif($course->course_type == 3): ?> 
-                                                <a  href="<?php echo e(route('admin.course.edit_standard', [$course->uuid])); ?>" class="btn-action mr-30" title="Edit Details">
-                                                    <img src="<?php echo e(asset('admin/images/icons/edit.svg')); ?>" alt="edit">
-                                                </a>
-                                                 <?php endif; ?>
-                                                <button class="btn-action ms-2 deleteItem" data-formid="delete_row_form_<?php echo e($course->uuid); ?>">
-                                                    <img src="<?php echo e(asset('admin/images/icons/trash-2.svg')); ?>" alt="trash">
-                                                </button>
-                                              
-                                                <form action="<?php echo e(route('admin.course.delete', [$course->uuid])); ?>" method="get" id="delete_row_form_<?php echo e($course->uuid); ?>">
+    <a href="<?php echo e(route('admin.course.view', [$course->uuid])); ?>" class="btn-action" title="View Details">
+        <img src="<?php echo e(asset('admin/images/icons/eye-2.svg')); ?>" alt="eye">
+    </a>
 
-                                                </form>
-                                            </div>
+    <?php if($course->course_type == 1 || $course->course_type == 2): ?>
+        <a target="_blank" href="<?php echo e(route('admin.course.edit', [$course->uuid])); ?>" class="btn-action" title="Edit Details">
+            <img src="<?php echo e(asset('admin/images/icons/edit.svg')); ?>" alt="edit">
+        </a>
+    <?php elseif($course->course_type == 3): ?>
+        <a href="<?php echo e(route('admin.course.edit_standard', [$course->uuid])); ?>" class="btn-action" title="Edit Details">
+            <img src="<?php echo e(asset('admin/images/icons/edit.svg')); ?>" alt="edit">
+        </a>
+    <?php endif; ?>
+
+    <button type="button" class="btn-action deleteItem" title="Delete" data-formid="delete_row_form_<?php echo e($course->uuid); ?>">
+        <img src="<?php echo e(asset('admin/images/icons/trash-2.svg')); ?>" alt="trash">
+    </button>
+
+    <form action="<?php echo e(route('admin.course.delete', [$course->uuid])); ?>" method="get" id="delete_row_form_<?php echo e($course->uuid); ?>"></form>
+</div>
                                         </td>
                                     </tr>
                                 <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
@@ -182,7 +182,7 @@
 
 
 
-    
+
     <script>
          $(".change-feature").change(function () {
             var id = $(this).closest('tr').find('#hidden_id').html();
