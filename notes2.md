@@ -1,7 +1,3 @@
-http://127.0.0.1:8000/logout
-
----
-
 - Login
 
 http://127.0.0.1:8000/
@@ -12,11 +8,12 @@ http://127.0.0.1:8000/
 }
 
 
+- Dashboard
+
+http://127.0.0.1:8000/academic-coordinator/dashboard
 
 ---
 
-
-http://127.0.0.1:8000/academic-coordinator/dashboard
 
 GET 
 http://127.0.0.1:8000/instructor/create

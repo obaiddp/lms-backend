@@ -483,13 +483,33 @@ class LessonController extends Controller
 
 
 
+// fix2
+public function getLessonCategoryResources(Request $request, $category_type = null)
+{
+    $categoryType = $request->input('categoryType', $category_type);
+    $find = ResourceCategory::where('name', $categoryType)->first();
+
+    $result_array = [];
+    if ($find) {
+        foreach (Resource::where('category_id', $find->id)->get() as $resource) {
+            $result_array[] = ['resource_id' => $resource->id, 'resource_name' => $resource->name];
+        }
+    }
+
+    \Log::info('LECTURE-RESOURCES', [
+        'user_id'      => auth()->id(),
+        'role'         => auth()->user()->role ?? null,
+        'categoryType' => $categoryType,
+        'category_id'  => $find?->id,
+        'count'        => count($result_array),
+        'result'       => $result_array,
+    ]);
+
+    return response()->json($result_array);
+}
 
 
-
-
-
-
-    public function getLessonCategoryResources(Request $request , $category_type)
+    public function getLessonCategoryResourcesOld(Request $request , $category_type)
     {
       
         $result_array = array();

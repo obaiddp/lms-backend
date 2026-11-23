@@ -525,7 +525,27 @@
 												$('.dropdown-toggle').dropdown();
 								});
 				</script>
-				<!-- //Summernote JS - CDN Link -->
+
+				<script>
+					// fix2
+					
+					$(document).on('change', '.lecture-type', function () {
+						var type = $(this).val();
+						var $select = $('#lecture_resource_id');
+
+						$.post("{{ route('get.lesson.category.resources') }}",
+							{ _token: "{{ csrf_token() }}", categoryType: type },
+							function (items) {
+								$select.empty().append(new Option("{{ __('Select Resource') }}", '', false, false));
+								items.forEach(function (item) {
+									$select.append(new Option(item.resource_name, item.resource_id, false, false));
+								});
+								$select.val('').trigger('change');
+							},
+							'json'
+						);
+					});
+				</script>
 @endpush
 
 <style>

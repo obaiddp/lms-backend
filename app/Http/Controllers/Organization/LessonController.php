@@ -481,5 +481,4 @@ class LessonController extends Controller
     }
 
 
-
 }

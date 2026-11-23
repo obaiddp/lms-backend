@@ -825,14 +825,34 @@ public function delete(Request $request, $id){
 
 
 
-public function viewFullResource($file_ext , $file_name){
-    $base_url = env('APP_URL');
-    $data['baseURL'] = $base_url;
-    $data['file_ext']=$file_ext;
-    $data['file_name']=$file_name;
-    // dd($data['baseURL']);
-    return view('admin.resource.viewfull', $data);
+// public function viewFullResource($file_ext , $file_name){
+//     $base_url = env('APP_URL');
+//     $data['baseURL'] = $base_url;
+//     $data['file_ext']=$file_ext;
+//     $data['file_name']=$file_name;
+//     // dd($data['baseURL']);
+//     return view('admin.resource.viewfull', $data);
   
+// }
+
+public function viewFullResource($file_ext, $file_name){
+    $data['baseURL'] = rtrim(config('app.url'), '/').'/';
+    $data['file_ext'] = $file_ext;
+    $data['file_name'] = $file_name;
+
+    $entry = 'index.html';
+    if ($file_ext === 'zip') {
+        $root = public_path('uploads/course_resource/'.$file_name);
+        if (!file_exists($root.'/index.html')) {
+            foreach (glob($root.'/*/index.html') as $found) {
+                $entry = rawurlencode(basename(dirname($found))).'/index.html';
+                break;
+            }
+        }
+    }
+    $data['entry'] = $entry;
+
+    return view('admin.resource.viewfull', $data);
 }
 
 

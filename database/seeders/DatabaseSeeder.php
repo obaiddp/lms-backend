@@ -22,19 +22,20 @@ class DatabaseSeeder extends Seeder
         $this->call(CourseLanguageSeeder::class);
         $this->call(CategorySeeder::class);
         $this->call(SubCategorySeeder::class);
+        
+        $this->call(TagSeeder::class);
+        $this->call(CourseTagSeeder::class);        
         //$this->call(LanguageSeeder::class);
 
         $this->call(DifficultyLevelSeeder::class);
 
+        // --- seeder needed to add user profile data
         $this->call(CountrySeeder::class);
         $this->call(StateSeeder::class);
         $this->call(CitySeeder::class);
 
 
         // $this->call(CourseSeeder::class);
-
-        //         $this->call(TagSeeder::class);
-        //         $this->call(CourseTagSeeder::class);
 
         // Other seeders commented out for now
 //         $this->call(AppSetting::class);

@@ -69,6 +69,10 @@ Route::prefix('course')->group(function () {
         Route::get('edit-lecture/{course_uuid}/{lesson_uuid}/{lecture_uuid}', [LessonController::class, 'editLecture'])->name('edit.lecture');
         Route::post('update-lecture/{lecture_uuid}', [LessonController::class, 'updateLecture'])->name('update.lecture');
         Route::get('delete-lecture/{course_uuid}/{lecture_uuid}', [LessonController::class, 'deleteLecture'])->name('delete.lecture');
+
+        // fix2
+        Route::post('get-lesson-category-resources', [LessonController::class, 'getLessonCategoryResources'])
+    ->name('get.lesson.category.resources');
     });
 
     Route::post('store-instructor/{course_uuid}', [CourseController::class, 'storeInstructor'])->name('course.store.instructor');

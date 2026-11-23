@@ -240,7 +240,7 @@ Route::prefix('course')->group(function () {
    Route::post('get_price', [CourseController::class, 'getCoursePrice'])->name('course.get_price');
    Route::get('edit-course-standard/{uuid}', [CourseController::class, 'edit'])->name('admin.course.edit_standard');
    Route::post('update-course-standard/{uuid}', [CourseController::class, 'update'])->name('admin.course.update_standard');
-   
+
    Route::get('add-course', [CourseController2::class, 'create'])->name('admin.course.create');
     Route::post('store', [CourseController2::class, 'store'])->name('admin.course.store');
     Route::get('edit/{uuid}', [CourseController2::class, 'edit'])->name('admin.course.edit');
@@ -249,7 +249,7 @@ Route::prefix('course')->group(function () {
     Route::post('update-lecture/{lecture_uuid}/{course_uuid}/{lesson_uuid}', [LessonController::class, 'updateLecture'])->name('admin.update.lecture');
     Route::get('upload-finished/{uuid}', [CourseController2::class, 'uploadFinished'])->name('admin.course.upload-finished');
     Route::post('store-instructor/{course_uuid}', [CourseController2::class, 'storeInstructor'])->name('admin.course.store.instructor');
-    
+
     Route::get('orders', [CourseController::class, 'courseOrders'])->name('admin.course.orders');
     Route::post('orders/status-change', [CourseController::class, 'statusChangeCourseOrder'])->name('admin.course.orders.status_change');
 
@@ -275,6 +275,12 @@ Route::prefix('lesson')->group(function () {
     Route::post('store-assignment-lecture/{course_uuid}/{lesson_uuid}', [LessonController::class, 'storeAssignmentLecture'])->name('admin.store.assignment.lecture');
     Route::get('edit-assignment-lecture/{course_uuid}/{lesson_uuid}/{lecture_uuid}/{lecture_assignmentid?}', [LessonController::class, 'editAssignmentLecture'])->name('admin.edit.assignment.lecture');
     Route::post('update-assignment-lecture/{lecture_uuid}/{course_uuid}/{lesson_uuid}', [LessonController::class, 'updateAssignmentLecture'])->name('admin.update.assignment.lecture');
+
+
+    // fix2b
+    Route::post('get-lesson-category-resources', [LessonController::class, 'getLessonCategoryResources'])
+    ->name('get.lesson.category.resources');
+
 });
 
 
@@ -346,11 +352,11 @@ Route::prefix('time_slots')->group(function () {
     Route::post('{slot}/toggle_status', [TimeSlotController::class, 'toggleStatus'])->name('time_slots.toggle_status');
     Route::get('{slot}/destroy', [TimeSlotController::class, 'destroy'])->name('time_slots.destroy');
     // Route::delete('{slot}/destroy', [TimeSlotController::class, 'destroy'])->name('time_slots.destroy');
- 
+
      // Bulk create routes
      Route::get('bulk-create', [TimeSlotController::class, 'bulkCreate'])->name('time_slots.bulk_create');
      Route::post('bulk-store', [TimeSlotController::class, 'bulkStore'])->name('time_slots.bulk_store');
- 
+
 
     // Route::get('view/{uuid}', [CoordinatorController::class, 'view'])->name('coordinator.view');
     // Route::get('edit/{uuid}', [CoordinatorController::class, 'edit'])->name('coordinator.edit');
@@ -385,7 +391,7 @@ Route::prefix('classes')->group(function () {
 
 
 
-    
+
     Route::get('create_individual', [ClassController::class, 'createIndividual'])->name('classes.create_individual');
     Route::post('store_individual', [ClassController::class, 'storeIndividual'])->name('classes.store_individual');
     Route::get('create_group', [ClassController::class, 'createGroup'])->name('classes.create_group');
@@ -413,7 +419,7 @@ Route::prefix('classes')->group(function () {
     // Route::get('get-state-by-country/{country_id}', [CoordinatorController::class, 'getStateByCountry']);
     // Route::get('get-city-by-state/{state_id}', [CoordinatorController::class, 'getCityByState']);
 
-   
+
 });
 
 
@@ -503,7 +509,7 @@ Route::prefix('license')->group(function () {
     Route::get('edit/{id}', [LicenseController::class, 'edit'])->name('admin.license.edit');
     Route::post('update/{id}', [LicenseController::class, 'update'])->name('admin.license.update');
 
-  
+
 });
 
 
@@ -519,7 +525,7 @@ Route::prefix('student_payment')->group(function () {
     Route::get('/completed', [StudentController::class, 'completedPayments'])->name('student_payment.completed');
     Route::get('/change_status/{id}', [StudentController::class, 'changePaymentStatus'])->name('student_payment.change_status');
     Route::post('/update_status', [StudentController::class, 'updatePaymentStatus'])->name('student_payment.update_status');
-   
+
 
     Route::get('/change_status_overdue/{id}', [StudentController::class, 'changePaymentStatusOverDue'])->name('student_payment.change_status_overdue');
     Route::post('/update_status_overdue', [StudentController::class, 'updatePaymentStatusOverDue'])->name('student_payment.update_status_overdue');
@@ -530,7 +536,7 @@ Route::prefix('student_payment')->group(function () {
     Route::post('/update_status_donation', [StudentController::class, 'updatePaymentStatusDonation'])->name('student_payment.update_status_donation');
 
 
-    
+
     Route::get('/add_payment', [StudentController::class, 'addPayment'])->name('student_payment.add_payment');
     Route::get('/edit_payment/{id}', [StudentController::class, 'editPayment'])->name('student_payment.edit_payment');
     Route::post('/update_payment/{id}', [StudentController::class, 'updatePayment'])->name('student_payment.update_payment');

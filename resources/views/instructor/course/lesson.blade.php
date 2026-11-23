@@ -61,12 +61,12 @@
 																																																												@foreach ($course->lessons as $key => $lesson)
 																																																																<div class="accordion-item video-upload-final-item mb-2">
 																																																																				<div class="accordion-header mb-0"
-																																																																									id="headingOne">
-																																																																								<button class="accordion-button upload-introduction-title-box d-flex align-items-center justify-content-between"
+																																																																									id="heading{{ $key }}">
+																																																																								<button class="accordion-button upload-introduction-title-box d-flex align-items-center justify-content-between collapsed"
 																																																																																type="button"
 																																																																																data-bs-toggle="collapse"
 																																																																																data-bs-target="#collapse{{ $key }}"
-																																																																																aria-expanded="true"
+																																																																																aria-expanded="false"
 																																																																																aria-controls="collapse{{ $key }}">
 																																																																												<span
 																																																																																		class="font-16 ps-4">{{ $lesson->name }}</span>
@@ -88,7 +88,7 @@
 																																																																								</button>
 																																																																				</div>
 																																																																				<div id="collapse{{ $key }}"
-																																																																									class="accordion-collapse collapse {{ $key == 0 ? 'show' : '' }} "
+																																																																									class="accordion-collapse collapse"
 																																																																									aria-labelledby="heading{{ $key }}"
 																																																																									data-bs-parent="#video-upload-done-phase">
 																																																																								<div class="accordion-body">
@@ -380,7 +380,8 @@
 																																																																												@endforelse
 
 																																																																												{{-- <div class="mt-3 lecture-edit-upload-btn">
-                                                                                
+
+
                                                                                 @if (auth()->user()->role == 2) 
                                                                                 <a href="{{route('upload.lecture', [$course->uuid, $lesson->uuid])}}"
                                                                                    class="common-upload-video-btn color-heading font-13 font-medium ms-0 mt-4">
@@ -971,7 +972,7 @@
 								})
 				</script>
 				<script src="{{ asset('frontend/assets/js/custom/form-validation.js') }}"></script>
-				<script src="{{ asset('frontend/assets/js/custom/upload-lesson.js') }}"></script>
+				<script src="{{ asset('frontend/assets/js/custom/upload-lesson.js') }}?v={{ filemtime(public_path('frontend/assets/js/custom/upload-lesson.js')) }}"></script>
 				<script src="{{ asset('frontend/assets/js/custom/index.js') }}"></script>
 
 				<!-- Video Player js -->

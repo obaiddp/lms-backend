@@ -194,7 +194,7 @@
                                             <option value="">{{__('Select Option')}}</option>
                                             <option value="1"  >{{ __('Yes') }}</option>
                                             <option value="0"  >{{ __('No') }}</option>
-                                         
+
                                         </select>
                                     </div>
                                 </div>
@@ -251,16 +251,46 @@
     <script src="{{asset('admin/js/custom/image-preview.js')}}"></script>
     <script src="{{asset('admin/js/custom/admin-profile.js')}}"></script>
     <script>
-              $(document).ready(function () {
+        $(document).ready(function () {
             $('#course').select2({
-    // dropdownParent: $('#edit_drop_modal'),
-    width: '100%',
-    allowClear: true,
-    placeholder: 'Select Courses',
- 
-   
-});
+                width: '100%',
+                allowClear: true,
+                placeholder: 'Select Courses',
+            });
 
+            var stateUrl = "{{ url('admin/instructor/get-state-by-country') }}";
+            var cityUrl  = "{{ url('admin/instructor/get-city-by-state') }}";
+
+            function fillSelect($select, items, placeholder, selectedId) {
+                $select.empty().append($('<option>', { value: '', text: placeholder }));
+                $.each(items, function (_, item) {
+                    $select.append($('<option>', {
+                        value: item.id,
+                        text: item.name,
+                        selected: selectedId && String(selectedId) === String(item.id)
+                    }));
+                });
+            }
+
+            $('#country_id').on('change', function () {
+                var countryId = $(this).val();
+                fillSelect($('#state_id'), [], "{{ __('Select State') }}");
+                fillSelect($('#city_id'), [], "{{ __('Select City') }}");
+                if (!countryId) return;
+                $.getJSON(stateUrl + '/' + countryId, function (states) {
+                    fillSelect($('#state_id'), states, "{{ __('Select State') }}");
+                });
+            });
+
+            $('#state_id').on('change', function () {
+                var stateId = $(this).val();
+                fillSelect($('#city_id'), [], "{{ __('Select City') }}");
+                if (!stateId) return;
+                $.getJSON(cityUrl + '/' + stateId, function (cities) {
+                    fillSelect($('#city_id'), cities, "{{ __('Select City') }}");
+                });
+            });
         });
     </script>
+
 @endpush

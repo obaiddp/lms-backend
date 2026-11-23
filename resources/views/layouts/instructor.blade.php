@@ -392,26 +392,32 @@ $(document).on("click", ".start_meet_group", function(event){
         window.open(murl, '_self');
     });
 
-    backBtn.addEventListener('click', function() {
-        if (resContainer.style.display === 'flex') {
-            catContainer.style.display = 'none';
-            catContainer.style.transition = 'transform 0.5s ease, opacity 0.5s ease 0s';
-            catContainer.style.opacity = '0.1';
-            catContainer.style.display = 'block';
-            resContainer.style.transition = 'transform 0.5s ease, opacity 0.5s ease';
-            resContainer.style.transform = 'scale(0.8)';
-            resContainer.style.opacity = '0';
-            resContainer.style.display = 'none';
-            setTimeout(() => {
+    if (backBtn && resContainer && catContainer) {
+        backBtn.addEventListener('click', function() {
+            if (resContainer.style.display === 'flex') {
+                catContainer.style.display = 'none';
                 catContainer.style.transition = 'transform 0.5s ease, opacity 0.5s ease 0s';
-                backBtn.style.display = 'none';
-                catContainer.style.opacity = '1';
-                catContainer.style.transform = 'scale(1)';
-            }, 200);
-        }
-    });
+                catContainer.style.opacity = '0.1';
+                catContainer.style.display = 'block';
+                resContainer.style.transition = 'transform 0.5s ease, opacity 0.5s ease';
+                resContainer.style.transform = 'scale(0.8)';
+                resContainer.style.opacity = '0';
+                resContainer.style.display = 'none';
+                setTimeout(() => {
+                    catContainer.style.transition = 'transform 0.5s ease, opacity 0.5s ease 0s';
+                    backBtn.style.display = 'none';
+                    catContainer.style.opacity = '1';
+                    catContainer.style.transform = 'scale(1)';
+                }, 200);
+            }
+        });
+    }
 
     function toggleIcon(courseBox) {
+        if (!backBtn || !resContainer || !catContainer) {
+            return;
+        }
+
         backBtn.style.display = 'flex';
         catContainer.style.transition = 'transform 0.5s ease, opacity 0.5s ease';
         catContainer.style.transform = 'scale(1.1)';

@@ -412,23 +412,23 @@
 																																												</div>
 																																												<div class="row">
 																																														<div class="col-md-6 mb-30">
-																																															
+
 																																																<label>{{__('Classes')}} <span class="text-danger"></span></label>
 																																																<input type="number" name="classes" value="{{$course->classes}}" placeholder="{{ __('Classes') }}" class="form-control">
 																																																@if ($errors->has('classes'))
 																																																	<span class="text-danger"><i class="fas fa-exclamation-triangle"></i> {{ $errors->first('classes') }}</span>
 																																																@endif
-																																															
+
 																																														</div>
 
 																																														<div class="col-md-6 mb-30">
-																																															
+
 																																															<label>{{__('Duration')}} <span class="text-danger"></span></label>
 																																															<input type="number" name="duration" value="{{$course->duration}}" placeholder="{{ __('Duration') }}" class="form-control">
 																																															@if ($errors->has('duration'))
 																																																<span class="text-danger"><i class="fas fa-exclamation-triangle"></i> {{ $errors->first('duration') }}</span>
 																																															@endif
-																																														
+
 																																													</div>
 																																												</div>
 																																												<div class="row">
@@ -442,21 +442,21 @@
 																																														name="duration_type"
 																																														value="1">
 																																														<label for="1">{{ __('Hours') }}</label>
-																																				
-																																				
-																																				
+
+
+
 																																														<input style="margin-left: 5px" type="radio"
-																																													  
+
 																																														{{ $course->duration_type == 2 ? 'checked' : '' }}
 																																														id="2"
 																																														name="duration_type"
 																																														value="2">
 																																														<label for="1">{{ __('Days') }}</label>
-																																				
-																																													  
-																																				
+
+
+
 																																														<input style="margin-left: 5px" type="radio"
-																																													 
+
 																																														{{ $course->duration_type == 3 ? 'checked' : '' }}
 																																														id="3"
 																																														name="duration_type"
@@ -632,6 +632,39 @@
 								const aysha_player2 = new Plyr('#youtubePlayer');
 				</script>
 				<!-- Video Player js -->
+
+
+                <script>
+    $(document).ready(function () {
+        var subUrl = "{{ url('instructor/course/get-subcategory-by-category') }}";
+        var savedSub = "{{ old('subcategory_id', $course->subcategory_id) }}";
+
+        function loadSubcategories(categoryId, selectedId) {
+            var $sub = $('#subcategory_id');
+            $sub.empty().append($('<option>', { value: '', text: "{{ __('Select Subcategory') }}" }));
+            if (!categoryId) return;
+            $.getJSON(subUrl + '/' + categoryId, function (items) {
+                $.each(items, function (_, item) {
+                    $sub.append($('<option>', {
+                        value: item.id,
+                        text: item.name,
+                        selected: selectedId && String(selectedId) === String(item.id)
+                    }));
+                });
+            });
+        }
+
+        $('#category_id').on('change', function () {
+            loadSubcategories($(this).val(), null);
+        });
+
+        // on page load, fill using the saved category and keep the saved subcategory selected
+        if ($('#category_id').val()) {
+            loadSubcategories($('#category_id').val(), savedSub);
+        }
+    });
+</script>
+
 @endpush
 <style>
 				.close-btn-add-course {
