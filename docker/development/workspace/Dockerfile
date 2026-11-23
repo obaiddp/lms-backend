@@ -1,5 +1,5 @@
 # Stage 1: Builder for dependencies
-FROM php:8.2-fpm AS builder
+FROM php:8.4-fpm AS builder
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     curl \
@@ -31,7 +31,7 @@ COPY . /var/www
 RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
 
 # Stage 2: Production
-FROM php:8.2-fpm AS production
+FROM php:8.4-fpm AS production
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     curl \
