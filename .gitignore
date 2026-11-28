@@ -8,6 +8,10 @@
 /storage/logs/*
 !/storage/logs/.gitignore
 
+# Google OAuth client credentials must never be committed
+/storage/app/google/*.json
+!/storage/app/google/.gitkeep
+
 /storage/framework/cache/*
 /storage/framework/sessions/*
 /storage/framework/views/*

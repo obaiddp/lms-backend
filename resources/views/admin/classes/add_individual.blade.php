@@ -34,7 +34,7 @@
                         enctype="multipart/form-data">
                         @csrf
                         <div class="row">
-                          
+
                             <div class="col-md-6">
                                 <div class="input__group mb-25">
                                     <label class="label-text-title color-heading font-medium font-16 mb-3">{{ __('Student')
@@ -68,21 +68,28 @@
                                     @endif
                                 </div>
                             </div>
+
                             <div class="col-md-6">
                                 <div class="input__group mb-25">
-                                    <label class="label-text-title color-heading font-medium font-16 mb-3">{{ __('Course')
-                                        }} <span class="text-danger">*</span></label>
+
+                                    <label class="label-text-title color-heading font-medium font-16 mb-3">
+                                        {{ __('Course') }} <span class="text-danger">*</span>
+                                    </label>
+
+
+            
+
                                     <select class="form-control" name="course_id" id="course_id" required>
                                         <option value="">{{ __("Select Course") }}</option>
-                                       
                                     </select>
+
                                     @if ($errors->has('course_id'))
                                     <span class="text-danger"><i class="fas fa-exclamation-triangle"></i> {{
                                         $errors->first('course_id') }}</span>
                                     @endif
                                 </div>
                             </div>
-                       
+
                             <div class="col-md-6">
                                 <div class="input__group mb-25">
                                     <label>{{__('Total Classes')}} <span class="text-danger">*</span></label>
@@ -95,7 +102,7 @@
                                 </div>
                             </div>
 
-                          
+
                             <div class="col-md-12">
                                 <div class="input__group mb-25">
                                     <label class="label-text-title color-heading font-medium font-16 mb-3">{{ __('Prefer Days')
@@ -110,11 +117,11 @@
                                         <option value="Saturday">Saturday</option>
                                         <option value="Sunday">Sunday</option>
                                     </select>
-                               
+
                                 </div>
                             </div>
-                            
-                           
+
+
                             <div class="col-md-6">
                                 <div class="input__group mb-25">
                                     <label>{{ __('Prefer Time') }} <span class="text-danger">*</span></label>
@@ -126,9 +133,9 @@
                                     @endif
                                 </div>
                             </div>
-                          
-                          
-                            
+
+
+
                             <div class="col-md-6">
                                 <div class="input__group mb-25">
                                     <label>{{ __('Select Date') }} <span class="text-danger">*</span></label>
@@ -140,7 +147,7 @@
                                     @endif
                                 </div>
                             </div>
-                          
+
 
                             <div class="col-md-6">
                                 <div class="input__group mb-25">
@@ -167,11 +174,11 @@
                                         <option value="Zoom">Zoom</option>
                                         <option value="Google_Meet">Google Meet</option>
                                     </select>
-                               
+
                                 </div>
                             </div>
                         </div>
-                     
+
 
                         <div class="row mb-3">
                             <div class="col-md-12 text-right">
@@ -224,9 +231,9 @@ $("#instructor_id").select2({
 
 
     });
-     
 
-    $('#instructor_id').change(function (e) { 
+
+    $('#instructor_id').change(function (e) {
         e.preventDefault();
         var instructor_id = $(this).val();
         $.ajax({
@@ -248,7 +255,7 @@ $("#instructor_id").select2({
                 console.log(response)
             }
         });
- 
+
     });
 </script>
 @endpush
