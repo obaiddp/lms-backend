@@ -120,9 +120,16 @@ Route::get('delete-donation-orders-table', [ScheduleJobController::class, 'delet
 
 
 
-Route::get('/meet-redirect', function (GoogleOAuthService $googleOAuthService) {
-    return $googleOAuthService->redirectToGoogle();
-})->name('meet_redirect');
+// Route::get('/meet-redirect', function (GoogleOAuthService $googleOAuthService) {
+//     return $googleOAuthService->redirectToGoogle();
+// })->name('meet_redirect');
+
+// fix8
+Route::get('/meet-redirect', function (Request $request, GoogleOAuthService $googleOAuthService) {
+    $user = $request->user();
+    abort_unless($user, 401);
+    return redirect()->away($googleOAuthService->getAuthUrlFor($user));
+})->middleware('auth')->name('meet_redirect');
 
 // Route::get('/meet-callback', function (Request $request, GoogleOAuthService $googleOAuthService) {
 //     if ($request->has('code')) {
@@ -157,7 +164,15 @@ Route::get('/meet-callback', function (Request $request, GoogleOAuthService $goo
         $status = '0';
     }
 
-    return redirect()->to('https://portal.cefonlineacademy.com/tutor')->with('success', 'Google Meet connected successfully.');
+    // return redirect()->to('https://portal.cefonlineacademy.com/tutor')->with('success', 'Google Meet connected successfully.');
+
+    // fix8
+    $target = env('GOOGLE_POST_AUTH_REDIRECT', 'https://portal.cefonlineacademy.com/tutor');
+    return redirect()->to($target)->with(
+        $status === '1' ? 'success' : 'error',
+        $status === '1' ? 'Google Meet connected successfully.' : 'Google Meet connection failed.'
+    );
+
 })->name('meet_callback');
 
 
