@@ -588,8 +588,14 @@ class ClassController extends Controller
             }
             $courseids = array_unique($courseids);
         }
+        
         // $courses = Course::whereIn('id',$courseids)->where('status',1)->where('course_type',3)->get();
-        $courses = Course::whereIn('id',$courseids)->where('status',1)->get();
+        // $courses = Course::whereIn('id',$courseids)->where('status',1)->get();
+
+        // fix4
+        $courses = Course::whereIn('id',$courseids)->where('status',4)->get();
+
+
         if(!$courses->isEmpty()){
             foreach ($courses as $key => $value) {
                 $result_array[] =[
