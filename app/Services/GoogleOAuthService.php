@@ -15,38 +15,32 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 // use Auth;
 
+
+// fix7
 class GoogleOAuthService
 {
     private $client;
   
-
     public function __construct()
     {
-        
         $this->client = new Client();
-        // $this->client->setAuthConfig(storage_path('app/google/credientials.json'));
-        // $this->client->setAuthConfig(storage_path('app/google/credientials_2.json'));
-        $this->client->setAuthConfig(storage_path('app/google/credientials_4.json'));
-        $this->client->addScope(Calendar::CALENDAR);
-        $redirectUrl =env('GOOGLE_REDIRECT_URL');
-        $this->client->setRedirectUri($redirectUrl);
-        // $this->client->addScope(\Google\Service\Calendar::CALENDAR);
-   
 
-        // // Load token from database if exists
-        // $tokenInfo = GoogleMeetToken::latest()->first();
-      
-        // if ($tokenInfo) {
-        //     $token = $tokenInfo->access_token;
-        //     $this->client->setAccessToken($token);
-        // }
-       
-        $this->client->setApplicationName("CEF Online");
+        $file = storage_path('app/google/' . env('GOOGLE_CREDENTIALS_FILE', 'credientials_4.json'));
+
+        if (!file_exists($file)) {
+            Log::error("Google credentials file missing: {$file}");
+            throw new \RuntimeException('Google Meet is not configured on this server.');
+        }
+
+        $this->client->setAuthConfig($file);
+        $this->client->addScope(Calendar::CALENDAR);
+        $this->client->setRedirectUri(env('GOOGLE_REDIRECT_URL'));
+        $this->client->setApplicationName('CEF Online');
         $this->client->setAccessType('offline');
         $this->client->setPrompt('consent');
-      
-     
     }
+
+    
 
     public function getClient()
     {
@@ -88,6 +82,11 @@ class GoogleOAuthService
 
         // 2) fetch tokens
         $token = $this->client->fetchAccessTokenWithAuthCode($authCode);
+
+        if (isset($token['error']) || empty($token['access_token'])) {
+            Log::error('Google token exchange failed', ['error' => $token['error_description'] ?? $token['error'] ?? 'unknown']);
+            throw new \RuntimeException('Google authorization failed.');
+        }
    
         // 3) persist on that user
         $user->update([
@@ -162,7 +161,7 @@ class GoogleOAuthService
         $newToken->save();
     }
 
-    public function refreshTokenIfNeeded(User $user)
+    public function refreshTokenIfNeeded(?User $user)
     {
     
         if($user == null){
@@ -192,7 +191,7 @@ class GoogleOAuthService
                     $this->client->setAccessToken($token);
                     $user->update([
                         'instructor_google_access_token' => $newToken['access_token'],
-                        'instructor_google_refresh_token' => $newToken['refresh_token'] ?? null, // 👈 Keep old if missing
+                        'instructor_google_refresh_token' => $newToken['refresh_token'] ?? $user->instructor_google_refresh_token,
                         'instructor_google_token_expires_at' => Carbon::now()->addSeconds($newToken['expires_in']),
                     ]);
                     $this->storeToken($newToken);
@@ -266,3 +265,32 @@ class GoogleOAuthService
 
 
 }
+
+
+// public function __construct()
+//     {
+        
+//         $this->client = new Client();
+//         // $this->client->setAuthConfig(storage_path('app/google/credientials.json'));
+//         // $this->client->setAuthConfig(storage_path('app/google/credientials_2.json'));
+//         $this->client->setAuthConfig(storage_path('app/google/credientials_4.json'));
+//         $this->client->addScope(Calendar::CALENDAR);
+//         $redirectUrl =env('GOOGLE_REDIRECT_URL');
+//         $this->client->setRedirectUri($redirectUrl);
+//         // $this->client->addScope(\Google\Service\Calendar::CALENDAR);
+   
+
+//         // // Load token from database if exists
+//         // $tokenInfo = GoogleMeetToken::latest()->first();
+      
+//         // if ($tokenInfo) {
+//         //     $token = $tokenInfo->access_token;
+//         //     $this->client->setAccessToken($token);
+//         // }
+       
+//         $this->client->setApplicationName("CEF Online");
+//         $this->client->setAccessType('offline');
+//         $this->client->setPrompt('consent');
+      
+     
+//     }
