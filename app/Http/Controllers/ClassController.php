@@ -43,10 +43,10 @@ class ClassController extends Controller
     private $meetService;
     public function __construct(Lesson $class, ClassDetail $class_detail, Student $student)
     {
-       
-       
-        
-     
+
+
+
+
         // $this->meetService = $meetService;
         $this->studentModel = new Crud($student);
         $this->classModel = new Crud($class);
@@ -54,7 +54,7 @@ class ClassController extends Controller
         $this->bb=new Bbb();
     }
 
-   
+
     public function index(Request $request)
     {
         if (!Auth::user()->can('all_classes')) {
@@ -70,7 +70,7 @@ class ClassController extends Controller
 
         if ($request->has('search')) {
             $searchTerm = $request->search;
-         
+
             $query->where(function($q) use ($searchTerm) {
                 $q->where('no_of_students', 'LIKE', "%{$searchTerm}%")
                     ->orWhere('no_of_classes', 'LIKE', "%{$searchTerm}%")
@@ -86,7 +86,7 @@ class ClassController extends Controller
                     //     ->orWhereHas('user', function($subQuery2) use ($searchTerm) {
                     //         $subQuery2->where('name', 'LIKE', "%{$searchTerm}%");
                     //     });
-                    // });  
+                    // });
             });
         }
         $data['classes'] = $query->orderBy('id', 'DESC')->paginate(25);
@@ -100,7 +100,7 @@ class ClassController extends Controller
 
 
         // $data['classes'] = $this->classModel->getOrderById('DESC', 25);
-      
+
         return view('admin.classes.index', $data);
     }
 
@@ -115,7 +115,7 @@ class ClassController extends Controller
 
         $data['title'] = 'Individual Classes History';
         // $data['classes'] = $this->classModel->getOrderById('DESC', 25);
-     
+
         $getAllClassesHistory = ClassDetail::where('class_date' ,'<',$today_date)->wherehas('class' , function($query){
             $query->where('type', 'Individual');
         })->orderBy('id','DESC')
@@ -124,10 +124,10 @@ class ClassController extends Controller
           ->paginate(100);
 
         $data['getAllClassesHistory'] = $getAllClassesHistory;
-    
-  
 
-     
+
+
+
         return view('admin.classes.view_individual_classes_history', $data);
     }
 
@@ -143,7 +143,7 @@ class ClassController extends Controller
 
         $data['title'] = 'Group Classes History';
         // $data['classes'] = $this->classModel->getOrderById('DESC', 25);
-     
+
         $getGroupClassesHistory = ClassDetail::where('class_date' ,'<',$today_date)
     ->whereHas('class', function($query) {
         $query->where('type', 'Group');
@@ -164,7 +164,7 @@ class ClassController extends Controller
         // ->groupBy('class_id')
         // ->paginate(100);
 
-     
+
         // $getAllClassesHistory = ClassDetail::where('class_date' ,'<',$today_date)->wherehas('class' , function($query){
         //     $query->where('type', 'Individual');
         // })->orderBy('id','DESC')
@@ -173,10 +173,10 @@ class ClassController extends Controller
         //   ->paginate(100);
 
         $data['getAllClassesHistory'] = $getGroupClassesHistory;
-    
-  
 
-     
+
+
+
         return view('admin.classes.view_group_classes_history', $data);
     }
 
@@ -191,8 +191,8 @@ class ClassController extends Controller
 
         $data['title'] = 'All Individual Classes';
         // $data['classes'] = $this->classModel->getOrderById('DESC', 25);
-     
-     
+
+
         // $data['classes'] = Lesson::where('type','Individual')->orderBy('id','DESC')->paginate(25);
 
         $query = Lesson::query(); // Assuming you have these relationships
@@ -200,7 +200,7 @@ class ClassController extends Controller
 
         if ($request->has('search')) {
             $searchTerm = $request->search;
-         
+
             $query->where(function($q) use ($searchTerm) {
                 $q->WhereHas('student', function($subQuery) use ($searchTerm) {
                         $subQuery->WhereHas('user', function($subQuery2) use ($searchTerm) {
@@ -226,7 +226,7 @@ class ClassController extends Controller
                     //     ->orWhereHas('user', function($subQuery2) use ($searchTerm) {
                     //         $subQuery2->where('name', 'LIKE', "%{$searchTerm}%");
                     //     });
-                    // });  
+                    // });
             });
         }
         $data['classes'] = $query->where('type','Individual')->orderBy('id', 'DESC')->paginate(25);
@@ -239,7 +239,7 @@ class ClassController extends Controller
         }
 
 
-     
+
         return view('admin.classes.view_individual_classes', $data);
     }
 
@@ -253,7 +253,7 @@ class ClassController extends Controller
         $data['title'] = 'All Group Classes';
         // $data['classes'] = $this->classModel->getOrderById('DESC', 25);
         $data['classes'] = Lesson::where('type','Group')->orderBy('id','DESC')->paginate(25);
-      
+
         return view('admin.classes.view_group_classes', $data);
     }
 
@@ -261,7 +261,7 @@ class ClassController extends Controller
 
     public function createIndividual()
     {
-      
+
         $checkUpdate =check_and_update_zoom_account_minutes();
         $checkActivate =check_and_activate_zoom_account();
         if($checkActivate == 2){ // Means No Available Future Accounts
@@ -271,7 +271,7 @@ class ClassController extends Controller
             $this->showToastrMessage('success', __('Current Zoom Account Minutes Have Been Used. New Zoom Account Activated Now'));
         }
         else{
-            // $this->showToastrMessage('success', __('Current Zoom Account Is Being Used')); 
+            // $this->showToastrMessage('success', __('Current Zoom Account Is Being Used'));
         }
 
         $data['title'] = 'Add Individual Class';
@@ -304,7 +304,7 @@ class ClassController extends Controller
             $this->showToastrMessage('success', __('Current Zoom Account Minutes Have Been Used. New Zoom Account Activated Now'));
         }
         else{
-            // $this->showToastrMessage('success', __('Current Zoom Account Is Being Used')); 
+            // $this->showToastrMessage('success', __('Current Zoom Account Is Being Used'));
         }
 
         $free_class_id = (int)$id;
@@ -316,17 +316,17 @@ class ClassController extends Controller
         // $data['given_lesson_time'] =  $getFreeClass->prefer_time;
         $currentDate = Carbon::now()->toDateString();
         $data['currentDate'] =  $currentDate;
-    
+
         $givenDate = Carbon::createFromFormat('Y-m-d', $getFreeClass->prefer_date);
         $data['given_lesson_time'] = $getFreeClass->prefer_time;
-    
+
         $dayName = $givenDate->format('l');
         $prederDaysArray = explode(',',$dayName);
         $data['prefer_day_array']  = $prederDaysArray;
-     
-     
 
-     
+
+
+
         $data['title'] = 'Add Free Class';
         $userids = array();
         $data['instructors'] = Instructor::orderBy('id', 'asc')->get();
@@ -337,7 +337,7 @@ class ClassController extends Controller
         }
         // $data['students'] = Student::orderBy('id', 'asc')->get();
         $data['students'] = Student::whereNotIn('user_id',$userids)->orderBy('id', 'asc')->get();
-     
+
         return view('admin.classes.add_free_class_individual', $data);
     }
 
@@ -386,13 +386,13 @@ class ClassController extends Controller
                 //     // $this->showToastrMessage('success', __('Current Zoom Account Minutes Have Been Used. New Zoom Account Activated Now'));
                 // }
                 // else{
-                //     // $this->showToastrMessage('success', __('Current Zoom Account Is Being Used')); 
+                //     // $this->showToastrMessage('success', __('Current Zoom Account Is Being Used'));
                 // }
             }
         }
 
         // $totalClass = $request->total_classes;
-      
+
         $totalClass = 1;
         $totalStudents = 1;
         $Duration = $request->duration;
@@ -468,11 +468,11 @@ class ClassController extends Controller
         $ClassTimeUpdated = date("h:i:sa", strtotime($classTime));
 		$CurrentTimeUpdated = date('h:i:sa') ;
         $i= 0;
-    
+
         $count = $totalClass;
         $datesforstartandend = array();//for getting the start and end date for email.
         while ($i < $count) {
-          
+
             $lesson_date =  date('d-m-Y', strtotime($classDate)); // get date
             $day_name = date('l', strtotime($lesson_date)); //get day name like monday
             $holi_day =  date('d', strtotime($lesson_date)); //get day in number like 01
@@ -480,7 +480,7 @@ class ClassController extends Controller
             foreach ($preferday as $key => $day) {
                 if($day_name == $day){
                     $lesson_date =  date('d-m-Y', strtotime($lesson_date));
-                    $month = date('m',strtotime($lesson_date)); //change the 
+                    $month = date('m',strtotime($lesson_date)); //change the
 					$year = date('Y',strtotime($lesson_date)); //change the format
                     $datesforstartandend[] = $lesson_date;
                     $ClassDate1 = date("d-m-Y", strtotime($lesson_date));
@@ -504,12 +504,12 @@ class ClassController extends Controller
                             'start_time' => $start_time_2,
                             'end_time' => $end_time_2,
                         ];
-                     
+
                         $this->classDetailModel->create($class_detail_data);
                     }
                     else if(strtotime($ClassDate1) == strtotime($CurrentDate1) && strtotime($ClassTimeUpdated) >  strtotime($CurrentTimeUpdated) ) //Pending Class On Current Day
 				    {
-                       
+
                         $classStatus = 'Pending';
                         $lesson_date_updated = date('Y-m-d', strtotime($lesson_date)); // get date
                         $class_detail_data = [
@@ -525,10 +525,10 @@ class ClassController extends Controller
                             'start_time' => $start_time_2,
                             'end_time' => $end_time_2,
                         ];
-                     
+
                         $this->classDetailModel->create($class_detail_data);
-                     
-                    
+
+
                     }
                     else
 				    {
@@ -537,16 +537,16 @@ class ClassController extends Controller
 				    }
                     $i++; //add +1 when preferday found .
                 }
-             
+
             }
             $classDate = date("Y-m-d", strtotime("+1 day", strtotime($classDate)));
         }
 
         $this->showToastrMessage('success', __('Free Class Assigned Successfully.'));
         return redirect()->route('classes.view_individual_classes');
-      
 
-       
+
+
 
     }
 
@@ -555,16 +555,16 @@ class ClassController extends Controller
 
     public function viewFreeClassIndividual($student_id , $trial_id)
     {
-     
+
         $getTrialClass = TrialClass::where('id',$trial_id)->first();
         $data['getTrialClass'] = $getTrialClass;
-    
+
         $data['title'] = 'Free Class';
         $data['student'] = $this->studentModel->getRecordByID($student_id);
         // $data['student'] = $this->studentModel->getRecordByUuid($uuid);
-     
+
         $data['enrollments'] = Enrollment::where('user_id', $data['student']->user_id)->whereNotNull('course_id')->latest()->paginate(15);
-     
+
         return view('admin.classes.view_free_class_detail', $data);
     }
 
@@ -588,7 +588,7 @@ class ClassController extends Controller
             }
             $courseids = array_unique($courseids);
         }
-        
+
         // $courses = Course::whereIn('id',$courseids)->where('status',1)->where('course_type',3)->get();
         // $courses = Course::whereIn('id',$courseids)->where('status',1)->get();
 
@@ -627,7 +627,7 @@ class ClassController extends Controller
         else{
             $category_id = 0;
         }
-     
+
         $categorySubCategories = Subcategory::where('category_id',$category_id)->get();
         if(!$categorySubCategories->isEmpty()){
             foreach ($categorySubCategories as $key => $value) {
@@ -650,7 +650,7 @@ class ClassController extends Controller
 
 public function storeIndividual(Request $request)
     {
-     
+
         $request->validate([
             'student_id' => ['required', 'numeric'],
             'instructor_id' => ['required', 'numeric'],
@@ -690,17 +690,17 @@ public function storeIndividual(Request $request)
                 //     // $this->showToastrMessage('success', __('Current Zoom Account Minutes Have Been Used. New Zoom Account Activated Now'));
                 // }
                 // else{
-                //     // $this->showToastrMessage('success', __('Current Zoom Account Is Being Used')); 
+                //     // $this->showToastrMessage('success', __('Current Zoom Account Is Being Used'));
                 // }
             }
         }
-      
-     
+
+
         $totalClass = $request->total_classes;
         $totalStudents = 1;
         $Duration = $request->duration;
         $Type = 'Individual';
-     
+
         $master_record = new Lesson();
         $master_record->student_id = $request->student_id;
         $master_record->instructor_id = $request->instructor_id;
@@ -767,11 +767,11 @@ public function storeIndividual(Request $request)
         $ClassTimeUpdated = date("h:i:sa", strtotime($classTime));
 		$CurrentTimeUpdated = date('h:i:sa') ;
         $i= 0;
-    
+
         $count = $totalClass;
         $datesforstartandend = array();//for getting the start and end date for email.
         while ($i < $count) {
-          
+
             $lesson_date =  date('d-m-Y', strtotime($classDate)); // get date
             $day_name = date('l', strtotime($lesson_date)); //get day name like monday
             $holi_day =  date('d', strtotime($lesson_date)); //get day in number like 01
@@ -779,7 +779,7 @@ public function storeIndividual(Request $request)
             foreach ($preferday as $key => $day) {
                 if($day_name == $day){
                     $lesson_date =  date('d-m-Y', strtotime($lesson_date));
-                    $month = date('m',strtotime($lesson_date)); //change the 
+                    $month = date('m',strtotime($lesson_date)); //change the
 					$year = date('Y',strtotime($lesson_date)); //change the format
                     $datesforstartandend[] = $lesson_date;
                     $ClassDate1 = date("d-m-Y", strtotime($lesson_date));
@@ -801,9 +801,9 @@ public function storeIndividual(Request $request)
                             else{
                                 $instructor_user_id = 0;
                             }
-                        
+
                             $this->meetService = new GoogleMeetService(new GoogleOAuthService, new ClassDetail,$instructor_user_id);
-                         
+
                             if (!$this->meetService->isTutorValid()) {
                                 $master_record->delete();
                                 $this->showToastrMessage('error', __('Invalid tutor id passed to google meet api.'));
@@ -824,7 +824,7 @@ public function storeIndividual(Request $request)
                             $coordinator_user_ids = array();
                             $courseInfo = Course::where('id',$course_id)->first();
                             $studentInfo = Student::where('id',$student_id)->first();
-                    
+
                             $getInstructorCoordinators = InstructorCoordinator::where('instructor_id',$instructor_id)->get();
                             if($courseInfo){
                                 $courseNameMeet = "Course: ".$courseInfo->title;
@@ -838,7 +838,7 @@ public function storeIndividual(Request $request)
                             else{
                                 $student_user_id = 0;
                             }
-                           
+
                             if(!$getInstructorCoordinators->isEmpty()){
                                 foreach ($getInstructorCoordinators as $key => $ins_coor) {
                                     $coordinator_ids[] = $ins_coor->coordinator_id;
@@ -853,7 +853,7 @@ public function storeIndividual(Request $request)
                                 }
                             }
 
-                            
+
 
                             // Build base timestamps
                             $startTimeParsed = Carbon::parse($lesson_date_updated . ' ' . $start_time_2);
@@ -906,17 +906,17 @@ public function storeIndividual(Request $request)
                                 'start_time' => $start_time_2,
                                 'end_time' => $end_time_2,
                             ];
-                         
+
                             $this->classDetailModel->create($class_detail_data);
                         }
-                    
+
                     }
                     else if(strtotime($ClassDate1) == strtotime($CurrentDate1) && strtotime($ClassTimeUpdated) >  strtotime($CurrentTimeUpdated) ) //Pending Class On Current Day
 				    {
-                       
+
                         $classStatus = 'Pending';
                         $lesson_date_updated = date('Y-m-d', strtotime($lesson_date)); // get date
-                     
+
                         if($Learning_Tool == 'Google_Meet'){
                             $instructorInfo = Instructor::where('id',$instructor_id)->first();
                             if($instructorInfo){
@@ -925,9 +925,9 @@ public function storeIndividual(Request $request)
                             else{
                                 $instructor_user_id = 0;
                             }
-                        
+
                             $this->meetService = new GoogleMeetService(new GoogleOAuthService, new ClassDetail,$instructor_user_id);
-                         
+
                             if (!$this->meetService->isTutorValid()) {
                                 $master_record->delete();
                                 $this->showToastrMessage('error', __('Invalid tutor id passed to google meet api.'));
@@ -943,7 +943,7 @@ public function storeIndividual(Request $request)
                                 $this->showToastrMessage('error', __('Selected Instructor Expired Access token not refreshed successfully.'));
                                 return redirect()->route('classes.create_individual');
                             }
-                          
+
                             $coordinator_ids = array();
                             $coordinator_user_ids = array();
                             $courseInfo = Course::where('id',$course_id)->first();
@@ -1004,7 +1004,7 @@ public function storeIndividual(Request $request)
                                 'end_time_unix' => $end_time,
                                 'start_time_2' => $start_time_2,
                                 'end_time_2' => $end_time_2,
-                                
+
                                 'title_meet' => "Individual Google Meet Class",
                                 'description_meet' => "Individual Google Meet Class For ".$courseNameMeet,
                                 // 'start_time_meet' => Carbon::parse($lesson_date_updated . ' ' . $start_time_2),
@@ -1017,7 +1017,7 @@ public function storeIndividual(Request $request)
                                 'student_user_ids_meet' => [$student_user_id] // Single student
                             ];
                             $meet_classes = $this->meetService->createClass($classData);
-                            
+
                         }
                         else{
                             $class_detail_data = [
@@ -1033,9 +1033,9 @@ public function storeIndividual(Request $request)
                                 'start_time' => $start_time_2,
                                 'end_time' => $end_time_2,
                             ];
-                         
+
                             $this->classDetailModel->create($class_detail_data);
-                        } 
+                        }
                     }
                     else
 				    {
@@ -1045,7 +1045,7 @@ public function storeIndividual(Request $request)
 				    }
                     $i++; //add +1 when preferday found .
                 }
-             
+
             }
             $classDate = date("Y-m-d", strtotime("+1 day", strtotime($classDate)));
         }
@@ -1061,7 +1061,7 @@ public function storeIndividual(Request $request)
 		usort($date_arr, function($a, $b) {
 			$dateTimestamp1 = strtotime($a);
 			$dateTimestamp2 = strtotime($b);
-			
+
 			return $dateTimestamp1 < $dateTimestamp2 ? -1: 1;
 		});
 		$starting_date =  $date_arr[0];
@@ -1078,12 +1078,12 @@ public function storeIndividual(Request $request)
         '{{LEARNING_TOOL}}' => $Learning_Tool,
         // '{{BASE_URL}}' => env('APP_URL'),
     ];
- 
+
     $emailData = getEmailTemplate('class-schedule-student', $viewData);
     if ($emailData['status']) {
        commonEmailSend($userEmail, $emailData,1);
     }
-  
+
 
     $findInstructor = Instructor::where('id',$instructor_id)->first();
     if($findInstructor){
@@ -1136,7 +1136,7 @@ public function storeIndividual(Request $request)
         }
         $this->classModel->delete($id);
         // $class = $this->classModel->getRecordById($id);
-     
+
         return response()->json(['message' =>  __('Class Deleted Successfully'), 'status' => true], 200);
     }
 
@@ -1152,7 +1152,7 @@ public function storeIndividual(Request $request)
             $this->showToastrMessage('success', __('Current Zoom Account Minutes Have Been Used. New Zoom Account Activated Now'));
         }
         else{
-            // $this->showToastrMessage('success', __('Current Zoom Account Is Being Used')); 
+            // $this->showToastrMessage('success', __('Current Zoom Account Is Being Used'));
         }
 
         $data['title'] = 'Add Group Class';
@@ -1219,7 +1219,7 @@ public function storeIndividual(Request $request)
                 //     // $this->showToastrMessage('success', __('Current Zoom Account Minutes Have Been Used. New Zoom Account Activated Now'));
                 // }
                 // else{
-                //     // $this->showToastrMessage('success', __('Current Zoom Account Is Being Used')); 
+                //     // $this->showToastrMessage('success', __('Current Zoom Account Is Being Used'));
                 // }
             }
         }
@@ -1259,7 +1259,7 @@ public function storeIndividual(Request $request)
                 $classTime = $request->prefer_time;
                 $instructor_id = $request->instructor_id;
                 $course_id = $request->course_id;
-         
+
                 $days_name = array();
                 if(!empty($preferday[0]))
                 {
@@ -1299,7 +1299,7 @@ public function storeIndividual(Request $request)
                 $days_name = implode(",",$days_name);
                 $timestamp = strtotime($classTime);
                 $time_12h_format = date('h:i A', $timestamp);
-         
+
                 $end_time = strtotime($classTime) + $Duration*60; //added 40 mint in selected time
                 $start_time = strtotime($classTime); //added 40 mints selected time
                 $start_time_2 = Carbon::createFromTimestamp($start_time);
@@ -1309,7 +1309,7 @@ public function storeIndividual(Request $request)
                 $ClassTimeUpdated = date("h:i:sa", strtotime($classTime));
                 $CurrentTimeUpdated = date('h:i:sa') ;
                 $i= 0;
-            
+
                 $count = $totalClass;
                 $datesforstartandend = array();//for getting the start and end date for email.
                 while ($i < $count) {
@@ -1320,7 +1320,7 @@ public function storeIndividual(Request $request)
                     foreach ($preferday as $key => $day) {
                         if($day_name == $day){
                             $lesson_date =  date('d-m-Y', strtotime($lesson_date));
-                            $month = date('m',strtotime($lesson_date)); //change the 
+                            $month = date('m',strtotime($lesson_date)); //change the
                             $year = date('Y',strtotime($lesson_date)); //change the format
                             $datesforstartandend[] = $lesson_date;
                             $ClassDate1 = date("d-m-Y", strtotime($lesson_date));
@@ -1331,7 +1331,7 @@ public function storeIndividual(Request $request)
                             {
                                 $classStatus = 'Scheduled';
                                 $lesson_date_updated = date('Y-m-d', strtotime($lesson_date)); // get date
-                                
+
                                   ////// GOOGLE MEET ////////
 
                         if($Learning_Tool == 'Google_Meet'){
@@ -1343,7 +1343,7 @@ public function storeIndividual(Request $request)
                                 $instructor_user_id = 0;
                             }
                             $this->meetService = new GoogleMeetService(new GoogleOAuthService, new ClassDetail,$instructor_user_id);
-                            
+
                             if (!$this->meetService->isTutorValid()) {
                                 $master_record->delete();
                                 $this->showToastrMessage('error', __('Invalid tutor id passed to google meet api.'));
@@ -1374,7 +1374,7 @@ public function storeIndividual(Request $request)
                                     'start_time' => $start_time_2,
                                     'end_time' => $end_time_2,
                                 ];
-                             
+
                                 $this->classDetailModel->create($class_detail_data);
                             }
                         }
@@ -1393,10 +1393,10 @@ public function storeIndividual(Request $request)
                                 'start_time' => $start_time_2,
                                 'end_time' => $end_time_2,
                             ];
-                         
+
                             $this->classDetailModel->create($class_detail_data);
                         }
-                              
+
                         // $class_detail_data = [
                         //     'class_id' => $class_id,
                         //     'student_id' => $std_id,
@@ -1411,7 +1411,7 @@ public function storeIndividual(Request $request)
                         //     'start_time' => $start_time_2,
                         //     'end_time' => $end_time_2,
                         // ];
-                     
+
                         // $this->classDetailModel->create($class_detail_data);
 
 
@@ -1420,7 +1420,7 @@ public function storeIndividual(Request $request)
                             {
                                 $classStatus = 'Pending';
                                 $lesson_date_updated = date('Y-m-d', strtotime($lesson_date)); // get date
-                                
+
                                 if($Learning_Tool == 'Google_Meet'){
                                     $instructorInfo = Instructor::where('id',$instructor_id)->first();
                                     if($instructorInfo){
@@ -1430,7 +1430,7 @@ public function storeIndividual(Request $request)
                                         $instructor_user_id = 0;
                                     }
                                     $this->meetService = new GoogleMeetService(new GoogleOAuthService, new ClassDetail,$instructor_user_id);
-                                    
+
                                     if (!$this->meetService->isTutorValid()) {
                                         $master_record->delete();
                                         $this->showToastrMessage('error', __('Invalid tutor id passed to google meet api.'));
@@ -1461,7 +1461,7 @@ public function storeIndividual(Request $request)
                                             'start_time' => $start_time_2,
                                             'end_time' => $end_time_2,
                                         ];
-                                     
+
                                         $this->classDetailModel->create($class_detail_data);
                                     }
                                 }
@@ -1480,9 +1480,9 @@ public function storeIndividual(Request $request)
                                         'start_time' => $start_time_2,
                                         'end_time' => $end_time_2,
                                     ];
-                                 
+
                                     $this->classDetailModel->create($class_detail_data);
-                                }          
+                                }
                             }
                             else
                             {
@@ -1508,7 +1508,7 @@ public function storeIndividual(Request $request)
                     usort($date_arr, function($a, $b) {
                         $dateTimestamp1 = strtotime($a);
                         $dateTimestamp2 = strtotime($b);
-                        
+
                         return $dateTimestamp1 < $dateTimestamp2 ? -1: 1;
                     });
                     $starting_date =  $date_arr[0];
@@ -1525,7 +1525,7 @@ public function storeIndividual(Request $request)
                     '{{LEARNING_TOOL}}' => $Learning_Tool,
                     // '{{BASE_URL}}' => env('APP_URL'),
                 ];
-             
+
                 $emailData = getEmailTemplate('class-schedule-student', $viewData);
                 if ($emailData['status']) {
                    commonEmailSend($userEmail, $emailData,1);
@@ -1568,23 +1568,23 @@ public function storeIndividual(Request $request)
                 $this->showToastrMessage('success', __('Group Class Assigned Successfully but Email Notifications Not Sent Due To Email Server Issue.'));
                 return redirect()->route('classes.view_group_classes');
             }
-         
+
     }
 
     public function viewDetail($class_id){
 
         if (!Auth::user()->can('all_classes')) {
             abort('403');
-        } 
+        }
 
         $data['title'] = 'Class Details';
 
         $data['class_details']  = ClassDetail::where('class_id',$class_id)->orderBy('id','ASC')->paginate(25);
-     
+
         // dd($data);
         return view('admin.classes.view_details', $data);
 
-        
+
     }
 
 
@@ -1647,7 +1647,7 @@ public function storeIndividual(Request $request)
         }
         $courses = Course::whereIn('id',$courseids)->where('status',1)->get();
         $data['courses'] = $courses;
-    
+
 
         if($classType == "Individual"){
             return view('admin.classes.edit_individual', $data);
@@ -1655,7 +1655,7 @@ public function storeIndividual(Request $request)
         else{
             return view('admin.classes.edit_group', $data);
         }
-        
+
     }
 
 
@@ -1676,12 +1676,12 @@ public function storeIndividual(Request $request)
             }
         }
 
-      
-      
-      
-     
-   
-    
+
+
+
+
+
+
         // $givenDate = Carbon::createFromFormat('Y-m-d', $getFreeClass->prefer_date);
         // $data['given_lesson_time'] = $getFreeClass->prefer_time;
         // $data['students'] = Student::orderBy('id', 'asc')->get();
@@ -1698,7 +1698,7 @@ public function storeIndividual(Request $request)
             $classType = $findClassType->type;
         }
         $data['title'] = 'Edit Free Class';
-      
+
         $currentDate = Carbon::now()->toDateString();
         $data['currentDate'] =  $currentDate;
         $prederDays = $findClassType->prefer_days;
@@ -1735,7 +1735,7 @@ public function storeIndividual(Request $request)
         }
         $courses = Course::whereIn('id',$courseids)->where('status',1)->get();
         $data['courses'] = $courses;
-    
+
         return view('admin.classes.edit_free_class_individual', $data);
         // if($classType == "Individual"){
         //     return view('admin.classes.edit_individual', $data);
@@ -1743,7 +1743,7 @@ public function storeIndividual(Request $request)
         // else{
         //     return view('admin.classes.edit_group', $data);
         // }
-        
+
     }
 
 
@@ -1751,7 +1751,7 @@ public function storeIndividual(Request $request)
 
 
 
-    
+
     public function updateFreeClassIndividual(Request $request,$id)
     {
         $given_class_id = $id;
@@ -1788,7 +1788,7 @@ public function storeIndividual(Request $request)
                 return redirect()->route('classes.edit',['id'=>$given_class_id]);
             }
         }
-        
+
         // $totalClass = $request->total_classes;
         $totalClass = 1;
         $totalStudents = 1;
@@ -1861,11 +1861,11 @@ public function storeIndividual(Request $request)
         $ClassTimeUpdated = date("h:i:sa", strtotime($classTime));
 		$CurrentTimeUpdated = date('h:i:sa') ;
         $i= 0;
-    
+
         $count = $totalClass;
         $datesforstartandend = array();//for getting the start and end date for email.
         while ($i < $count) {
-          
+
             $lesson_date =  date('d-m-Y', strtotime($classDate)); // get date
             $day_name = date('l', strtotime($lesson_date)); //get day name like monday
             $holi_day =  date('d', strtotime($lesson_date)); //get day in number like 01
@@ -1873,7 +1873,7 @@ public function storeIndividual(Request $request)
             foreach ($preferday as $key => $day) {
                 if($day_name == $day){
                     $lesson_date =  date('d-m-Y', strtotime($lesson_date));
-                    $month = date('m',strtotime($lesson_date)); //change the 
+                    $month = date('m',strtotime($lesson_date)); //change the
 					$year = date('Y',strtotime($lesson_date)); //change the format
                     $datesforstartandend[] = $lesson_date;
                     $ClassDate1 = date("d-m-Y", strtotime($lesson_date));
@@ -1897,12 +1897,12 @@ public function storeIndividual(Request $request)
                             'start_time' => $start_time_2,
                             'end_time' => $end_time_2,
                         ];
-                     
+
                        $class_detail_id= $this->classDetailModel->create($class_detail_data);
                     }
                     else if(strtotime($ClassDate1) == strtotime($CurrentDate1) && strtotime($ClassTimeUpdated) >  strtotime($CurrentTimeUpdated) ) //Pending Class On Current Day
 				    {
-                       
+
                         $classStatus = 'Pending';
                         $lesson_date_updated = date('Y-m-d', strtotime($lesson_date)); // get date
                         $class_detail_data = [
@@ -1918,10 +1918,10 @@ public function storeIndividual(Request $request)
                             'start_time' => $start_time_2,
                             'end_time' => $end_time_2,
                         ];
-                     
+
                        $class_detail_id = $this->classDetailModel->create($class_detail_data);
-                     
-                    
+
+
                     }
                     else
 				    {
@@ -1931,7 +1931,7 @@ public function storeIndividual(Request $request)
 				    }
                     $i++; //add +1 when preferday found .
                 }
-             
+
             }
             $classDate = date("Y-m-d", strtotime("+1 day", strtotime($classDate)));
         }
@@ -1944,10 +1944,10 @@ public function storeIndividual(Request $request)
             }
             $this->classModel->delete($given_class_id);
         }
-        
+
         $this->showToastrMessage('success', __('Free Class Updated Successfully.'));
         return redirect()->route('classes.view_individual_classes');
-    
+
     }
 
 
@@ -1994,9 +1994,9 @@ public function storeIndividual(Request $request)
         }
 
         $totalStudents = 0;
-  
 
-     
+
+
 			foreach ($students as $key => $value) {
 				$totalStudents++;
 			}
@@ -2022,7 +2022,7 @@ public function storeIndividual(Request $request)
                 $classTime = $request->prefer_time;
                 $instructor_id = $request->instructor_id;
                 $course_id = $request->course_id;
-         
+
                 $days_name = array();
                 if(!empty($preferday[0]))
                 {
@@ -2062,7 +2062,7 @@ public function storeIndividual(Request $request)
                 $days_name = implode(",",$days_name);
                 $timestamp = strtotime($classTime);
                 $time_12h_format = date('h:i A', $timestamp);
-         
+
                 $end_time = strtotime($classTime) + $Duration*60; //added 40 mint in selected time
                 $start_time = strtotime($classTime); //added 40 mints selected time
                 $start_time_2 = Carbon::createFromTimestamp($start_time);
@@ -2072,7 +2072,7 @@ public function storeIndividual(Request $request)
                 $ClassTimeUpdated = date("h:i:sa", strtotime($classTime));
                 $CurrentTimeUpdated = date('h:i:sa') ;
                 $i= 0;
-            
+
                 $count = $totalClass;
                 $datesforstartandend = array();//for getting the start and end date for email.
                 while ($i < $count) {
@@ -2083,7 +2083,7 @@ public function storeIndividual(Request $request)
                     foreach ($preferday as $key => $day) {
                         if($day_name == $day){
                             $lesson_date =  date('d-m-Y', strtotime($lesson_date));
-                            $month = date('m',strtotime($lesson_date)); //change the 
+                            $month = date('m',strtotime($lesson_date)); //change the
                             $year = date('Y',strtotime($lesson_date)); //change the format
                             $datesforstartandend[] = $lesson_date;
                             $ClassDate1 = date("d-m-Y", strtotime($lesson_date));
@@ -2107,7 +2107,7 @@ public function storeIndividual(Request $request)
                                     'start_time' => $start_time_2,
                                     'end_time' => $end_time_2,
                                 ];
-                             
+
                                 $class_detail_id =  $this->classDetailModel->create($class_detail_data);
 
                             }
@@ -2128,10 +2128,10 @@ public function storeIndividual(Request $request)
                                     'start_time' => $start_time_2,
                                     'end_time' => $end_time_2,
                                 ];
-                             
+
                                 $class_detail_id =$this->classDetailModel->create($class_detail_data);
-                             
-                            
+
+
                             }
                             else
                             {
@@ -2266,11 +2266,11 @@ public function storeIndividual(Request $request)
         $ClassTimeUpdated = date("h:i:sa", strtotime($classTime));
 		$CurrentTimeUpdated = date('h:i:sa') ;
         $i= 0;
-    
+
         $count = $totalClass;
         $datesforstartandend = array();//for getting the start and end date for email.
         while ($i < $count) {
-          
+
             $lesson_date =  date('d-m-Y', strtotime($classDate)); // get date
             $day_name = date('l', strtotime($lesson_date)); //get day name like monday
             $holi_day =  date('d', strtotime($lesson_date)); //get day in number like 01
@@ -2278,7 +2278,7 @@ public function storeIndividual(Request $request)
             foreach ($preferday as $key => $day) {
                 if($day_name == $day){
                     $lesson_date =  date('d-m-Y', strtotime($lesson_date));
-                    $month = date('m',strtotime($lesson_date)); //change the 
+                    $month = date('m',strtotime($lesson_date)); //change the
 					$year = date('Y',strtotime($lesson_date)); //change the format
                     $datesforstartandend[] = $lesson_date;
                     $ClassDate1 = date("d-m-Y", strtotime($lesson_date));
@@ -2302,12 +2302,12 @@ public function storeIndividual(Request $request)
                             'start_time' => $start_time_2,
                             'end_time' => $end_time_2,
                         ];
-                     
+
                        $class_detail_id= $this->classDetailModel->create($class_detail_data);
                     }
                     else if(strtotime($ClassDate1) == strtotime($CurrentDate1) && strtotime($ClassTimeUpdated) >  strtotime($CurrentTimeUpdated) ) //Pending Class On Current Day
 				    {
-                       
+
                         $classStatus = 'Pending';
                         $lesson_date_updated = date('Y-m-d', strtotime($lesson_date)); // get date
                         $class_detail_data = [
@@ -2323,10 +2323,10 @@ public function storeIndividual(Request $request)
                             'start_time' => $start_time_2,
                             'end_time' => $end_time_2,
                         ];
-                     
+
                        $class_detail_id = $this->classDetailModel->create($class_detail_data);
-                     
-                    
+
+
                     }
                     else
 				    {
@@ -2336,7 +2336,7 @@ public function storeIndividual(Request $request)
 				    }
                     $i++; //add +1 when preferday found .
                 }
-             
+
             }
             $classDate = date("Y-m-d", strtotime("+1 day", strtotime($classDate)));
         }
@@ -2349,9 +2349,9 @@ public function storeIndividual(Request $request)
             }
             $this->classModel->delete($given_class_id);
         }
-        
+
         $this->showToastrMessage('success', __('Individual Class Updated Successfully.'));
         return redirect()->route('classes.view_individual_classes');
-    
+
     }
 }

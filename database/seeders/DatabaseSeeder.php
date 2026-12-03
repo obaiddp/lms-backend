@@ -14,6 +14,9 @@ class DatabaseSeeder extends Seeder
     public function run()
     {
         $this->call(LocalSettingSeeder::class);
+        
+        //         $this->call(RoleSeeder::class);
+        //         $this->call(PermissionSeeder::class);
         $this->call(RolePermissionSeeder::class);
         $this->call(UserSeeder::class);
 
@@ -42,8 +45,7 @@ class DatabaseSeeder extends Seeder
 //         $this->call(LanguageSeeder::class);
 //         $this->call(MetaSetting::class);
 //         $this->call(SettingSeeder::class);
-//         $this->call(RoleSeeder::class);
-//         $this->call(PermissionSeeder::class);
+
 //         $this->call(PageSeeder::class);
 //         $this->call(MenuSeeder::class);
 //         $this->call(HomeSeeder::class);
@@ -72,3 +74,4 @@ class DatabaseSeeder extends Seeder
 
     }
 }
+

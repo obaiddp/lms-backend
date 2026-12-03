@@ -45,7 +45,13 @@
                 dataType: 'json',
                 success: function (res) {
                     if (window.toastr) { toastr.success(res.message || 'Deleted'); }
-                    $btn.closest('tr').fadeOut(200, function () { $(this).remove(); });
+                        var $row = $btn.closest('tr');
+                        var $table = $row.closest('table');
+                        if ($.fn.DataTable && $.fn.DataTable.isDataTable($table)) {
+                            $table.DataTable().row($row).remove().draw(false);
+                        } else {
+                            location.reload();
+                        }
                 },
                 error: function (xhr) {
                     console.log(xhr.status, xhr.responseText);

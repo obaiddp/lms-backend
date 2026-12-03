@@ -1,4 +1,4 @@
-<?php 
+<?php
 namespace App\Libraries;
 // ------------------------------------------------------------------------
 
@@ -34,7 +34,7 @@ class Bbb {
 	{
 		// $this->load->helper('url');
 		// $this->load->config('bbb_config');
-		
+
 		$this->api_url          = env('BBB_SERVER_BASE_URL').'bigbluebutton/api/';
 		$this->security_salt    = env('BBB_SECURITY_SALT');
 		$this->max_participants = env('BBB_MAX_PARTICIPANTS');
@@ -57,7 +57,7 @@ class Bbb {
 		// $this->max_participants = 100;
 
 
-	
+
         // $this->params = array();
 	}
 
@@ -142,7 +142,7 @@ class Bbb {
 		return $this->get_xml_response('create', $params);
 	}
 
-	
+
 
 	public function join_meeting($meetingID, $userID, $fullName, $password, $role = NULL)
 	{
@@ -156,7 +156,7 @@ class Bbb {
 			$params->role = $role;
 		}
 
-		
+
 		$requestUrl = $this->get_call_url('join', $params);
 
 
@@ -166,17 +166,17 @@ class Bbb {
 
 
 
-	
+
 	public function is_meeting_running($meetingID)
 	{
 
 		$params['meetingID']	= (int)$meetingID;
 
 		// $params=implode('',$params);
-		
+
 		$params['checksum']	= $this->get_checksum('isMeetingRunning', $params);
 
-		
+
 
 		$xml = $this->get_xml_response('isMeetingRunning', $params);
 
@@ -187,7 +187,7 @@ class Bbb {
 	public function end_meeting($meetingID,  $moderatorPW='mp')
 	{
 		$params = new \stdClass;
-		
+
 		$params->meetingID	= $meetingID;
 		$params->password	= $moderatorPW;
 
